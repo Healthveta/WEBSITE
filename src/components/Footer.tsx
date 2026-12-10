@@ -1,5 +1,5 @@
 import { ArrowUpRight, Mail, MessageSquare } from 'lucide-react';
-import { NAV_ITEMS, PageId, SERVICE_PILLARS, ServicePillarId } from '../data/healthvetaData';
+import { getPageHref, NAV_ITEMS, PageId, SERVICE_PILLARS, ServicePillarId } from '../data/healthvetaData';
 import { HealthVetaLogo } from './Navbar';
 
 interface FooterProps {
@@ -13,27 +13,34 @@ export function Footer({ onNavigate }: FooterProps) {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
           {/* Brand Summary */}
           <div className="lg:col-span-4 space-y-4">
-            <button
-              type="button"
-              onClick={() => onNavigate('home')}
-              className="cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1D63ED] rounded-md"
+            <a
+              href={getPageHref('home')}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('home');
+              }}
+              aria-label="HealthVeta Home"
+              className="inline-flex items-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1D63ED] rounded-md"
             >
               <HealthVetaLogo inverted />
-            </button>
+            </a>
             <p className="text-sm text-slate-300 leading-relaxed max-w-sm">
               Healthcare digital agency serving doctors, clinics, and hospitals across India, USA,
               UK, UAE, Canada, Australia, and New Zealand with Website Development, Custom Software,
               Content Creation, and Personal Branding.
             </p>
             <div className="pt-2 flex flex-wrap gap-3">
-              <button
-                type="button"
-                onClick={() => onNavigate('contact')}
+              <a
+                href={getPageHref('contact')}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('contact');
+                }}
                 className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-[#1D63ED] hover:bg-[#154BB8] rounded-lg transition-colors cursor-pointer whitespace-nowrap"
               >
                 Book a Call
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </button>
+                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
             </div>
           </div>
 
@@ -45,13 +52,16 @@ export function Footer({ onNavigate }: FooterProps) {
             <ul className="space-y-2.5">
               {NAV_ITEMS.map((item) => (
                 <li key={item.id}>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate(item.id)}
-                    className="text-sm text-slate-300 hover:text-white transition-colors cursor-pointer text-left"
+                  <a
+                    href={getPageHref(item.id)}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate(item.id);
+                    }}
+                    className="inline-block text-sm text-slate-300 hover:text-white transition-colors cursor-pointer text-left"
                   >
                     {item.label}
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -65,13 +75,16 @@ export function Footer({ onNavigate }: FooterProps) {
             <ul className="space-y-2.5">
               {SERVICE_PILLARS.map((pillar) => (
                 <li key={pillar.id}>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('services', pillar.id)}
-                    className="text-sm text-slate-300 hover:text-white transition-colors cursor-pointer text-left"
+                  <a
+                    href={getPageHref('services')}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('services', pillar.id);
+                    }}
+                    className="inline-block text-sm text-slate-300 hover:text-white transition-colors cursor-pointer text-left"
                   >
                     {pillar.number}. {pillar.title}
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -90,17 +103,20 @@ export function Footer({ onNavigate }: FooterProps) {
                 href="mailto:info@healthveta.online"
                 className="flex items-center gap-2.5 text-sm text-slate-200 hover:text-white transition-colors"
               >
-                <Mail className="w-4 h-4 text-[#1D63ED] shrink-0" />
+                <Mail className="w-4 h-4 text-[#1D63ED] shrink-0" aria-hidden="true" />
                 <span>info@healthveta.online</span>
               </a>
-              <button
-                type="button"
-                onClick={() => onNavigate('contact')}
+              <a
+                href={getPageHref('contact')}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('contact');
+                }}
                 className="flex items-center gap-2.5 text-sm text-slate-200 hover:text-white transition-colors cursor-pointer"
               >
-                <MessageSquare className="w-4 h-4 text-[#1D63ED] shrink-0" />
+                <MessageSquare className="w-4 h-4 text-[#1D63ED] shrink-0" aria-hidden="true" />
                 <span>Direct WhatsApp &amp; Timezone Desk</span>
-              </button>
+              </a>
             </div>
           </div>
         </div>

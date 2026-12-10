@@ -9,7 +9,9 @@ import {
   ShieldCheck,
   XCircle,
 } from 'lucide-react';
+import { SEOHead } from '../components/SEOHead';
 import {
+  getPageHref,
   PageId,
   ServicePillarId,
   STRATEGIC_ADVANTAGES,
@@ -25,6 +27,11 @@ export function WhyChooseUsPage({ onNavigate }: WhyChooseUsPageProps) {
 
   return (
     <div>
+      <SEOHead
+        title="Why Choose HealthVeta | Dedicated Healthcare Web, Software & Branding Agency"
+        description="Compare HealthVeta against generalist agencies: 100% medical focus, custom web and software engineering under one roof, and just 2 hours/month from busy doctors."
+        path="/#why-choose-us"
+      />
       {/* Header — Soft Ice Blue (#F4F8FF) */}
       <section className="bg-[#F4F8FF] pt-12 pb-12 lg:pt-16 lg:pb-16 border-b border-[#D6E4FF]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
@@ -112,14 +119,17 @@ export function WhyChooseUsPage({ onNavigate }: WhyChooseUsPageProps) {
                 Why Leading Clinicians in India &amp; Abroad Partner With Us
               </h2>
             </div>
-            <button
-              type="button"
-              onClick={() => onNavigate('services')}
+            <a
+              href={getPageHref('services')}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('services');
+              }}
               className="inline-flex items-center gap-2 text-sm font-semibold text-[#1D63ED] hover:text-[#154BB8] cursor-pointer whitespace-nowrap"
             >
               Inspect Service Deliverables
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </button>
+            </a>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -164,14 +174,17 @@ export function WhyChooseUsPage({ onNavigate }: WhyChooseUsPageProps) {
                 on a 30-minute call.
               </p>
             </div>
-            <button
-              type="button"
-              onClick={() => onNavigate('contact')}
+            <a
+              href={getPageHref('contact')}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('contact');
+              }}
               className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold text-white bg-[#1D63ED] hover:bg-[#154BB8] rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               Book a Call
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </button>
+            </a>
           </div>
         </div>
       </section>

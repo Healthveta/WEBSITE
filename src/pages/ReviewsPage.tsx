@@ -1,6 +1,8 @@
 import { ArrowRight, CheckCircle2, Star } from 'lucide-react';
 import { useState } from 'react';
+import { SEOHead } from '../components/SEOHead';
 import {
+  getPageHref,
   PageId,
   ReviewRegionGroup,
   ServicePillarId,
@@ -46,6 +48,11 @@ export function ReviewsPage({ onNavigate }: ReviewsPageProps) {
 
   return (
     <div>
+      <SEOHead
+        title="Doctor & Hospital Reviews (4.9/5) | HealthVeta Client Outcomes"
+        description="Read verified reviews from surgeons, specialists, clinic founders, and hospital directors across India, USA, UK, UAE, and ANZ partnering with HealthVeta."
+        path="/#reviews"
+      />
       {/* 1. SUMMARY RATING BANNER & HEADER — Soft Ice Blue (#F4F8FF) */}
       <section className="bg-[#F4F8FF] pt-12 pb-10 lg:pt-16 lg:pb-12 border-b border-[#D6E4FF]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
@@ -274,14 +281,17 @@ export function ReviewsPage({ onNavigate }: ReviewsPageProps) {
                 Schedule a call tailored to your specialty and target region.
               </p>
             </div>
-            <button
-              type="button"
-              onClick={() => onNavigate('contact')}
+            <a
+              href={getPageHref('contact')}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('contact');
+              }}
               className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold text-white bg-[#1D63ED] hover:bg-[#154BB8] rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               Book a Call
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </button>
+            </a>
           </div>
         </div>
       </section>

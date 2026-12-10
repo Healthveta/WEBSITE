@@ -19,7 +19,9 @@ import {
   CustomScopeBuilder,
   ScopeModuleItem,
 } from '../components/CustomScopeBuilder';
+import { SEOHead } from '../components/SEOHead';
 import {
+  getPageHref,
   PageId,
   SERVICE_PILLARS,
   ServicePillarDetail,
@@ -82,9 +84,9 @@ function WebsiteShowcasePreview() {
           <div className="text-[10px] font-semibold uppercase tracking-wider text-[#1D63ED]">
             Clean Clinical Navigation
           </div>
-          <h4 className="font-['Plus_Jakarta_Sans'] text-base font-bold text-[#0A2540] mt-1">
+          <h3 className="font-['Plus_Jakarta_Sans'] text-base font-bold text-[#0A2540] mt-1">
             Evidence-Based Care Across 12 Specialties
-          </h4>
+          </h3>
           <p className="text-xs text-[#0A2540]/70 mt-1">
             Instant mobile access to specialist credentials, condition guides &amp; direct locations.
           </p>
@@ -159,9 +161,9 @@ function SoftwarePortalPreview() {
             <div className="text-[11px] font-semibold uppercase tracking-wider text-[#1D63ED]">
               Patient Portal &amp; Intake Tool
             </div>
-            <h4 className="font-['Plus_Jakarta_Sans'] text-base font-bold text-[#0A2540] mt-0.5">
+            <h3 className="font-['Plus_Jakarta_Sans'] text-base font-bold text-[#0A2540] mt-0.5">
               Appointment &amp; Pre-Visit Triage
-            </h4>
+            </h3>
             <p className="text-xs text-[#0A2540]/65 mt-0.5">
               Bespoke clinic software · Zero aggregator fees
             </p>
@@ -309,9 +311,9 @@ function ReelPlayerPreview() {
                 className="w-12 h-12 rounded-full bg-[#1D63ED] hover:bg-[#154BB8] flex items-center justify-center transition-colors cursor-pointer shadow-md"
               >
                 {isPlaying ? (
-                  <Pause className="w-5 h-5 text-white" />
+                  <Pause className="w-5 h-5 text-white" aria-hidden="true" />
                 ) : (
-                  <Play className="w-5 h-5 text-white ml-0.5" />
+                  <Play className="w-5 h-5 text-white ml-0.5" aria-hidden="true" />
                 )}
               </button>
               <div className="text-xs font-bold leading-snug px-2">{current.title}</div>
@@ -339,9 +341,9 @@ function ReelPlayerPreview() {
             <div className="text-[11px] font-semibold uppercase tracking-wider text-[#1D63ED]">
               Interactive Medical Video Preview
             </div>
-            <h4 className="font-['Plus_Jakarta_Sans'] text-base font-bold text-[#0A2540] mt-1">
+            <h3 className="font-['Plus_Jakarta_Sans'] text-base font-bold text-[#0A2540] mt-1">
               Select Specialty Video Format
-            </h4>
+            </h3>
           </div>
 
           <div className="space-y-2">
@@ -395,9 +397,9 @@ function DoctorAuthorityProfilePreview() {
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h4 className="font-['Plus_Jakarta_Sans'] text-base font-bold text-[#0A2540]">
+              <h3 className="font-['Plus_Jakarta_Sans'] text-base font-bold text-[#0A2540]">
                 Dr. Tariq Al-Mansoor, FRCS
-              </h4>
+              </h3>
               <ShieldCheck className="w-4 h-4 text-[#1D63ED] shrink-0" aria-label="Verified Physician" />
             </div>
             <div className="text-xs text-[#0A2540]/70 mt-0.5">
@@ -549,14 +551,17 @@ function PillarDeepDiveSection({
           </div>
 
           <div className="shrink-0">
-            <button
-              type="button"
-              onClick={() => onNavigate('contact')}
+            <a
+              href={getPageHref('contact')}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('contact');
+              }}
               className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#1D63ED] hover:bg-[#154BB8] rounded-lg transition-colors cursor-pointer whitespace-nowrap"
             >
               Scope {pillar.shortTitle}
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </button>
+            </a>
           </div>
         </div>
 
@@ -691,8 +696,47 @@ export function ServicesPage({
       ? SERVICE_PILLARS
       : SERVICE_PILLARS.filter((p) => p.id === selectedPillar);
 
+  const seoByPillar: Record<
+    ServicePillarId | 'all',
+    { title: string; description: string }
+  > = {
+    all: {
+      title:
+        'Healthcare Digital Services | Website Development, Custom Software, Content & Personal Branding — HealthVeta',
+      description:
+        'Explore HealthVeta’s four core healthcare offerings: Website Development, Custom Software, Content Creation, and Personal Branding for doctors, clinics, and hospitals.',
+    },
+    website: {
+      title: 'Healthcare Website Development for Doctors, Clinics & Hospitals | HealthVeta',
+      description:
+        'Modern, fast, mobile-first medical websites designed for independent specialists, multi-specialty clinics, and hospitals across India and global markets.',
+    },
+    software: {
+      title: 'Custom Healthcare Software, Patient Portals & Clinic Web Apps | HealthVeta',
+      description:
+        'Bespoke healthcare web applications, online appointment booking, digital patient intake tools, and diagnostic report portals built without third-party commissions.',
+    },
+    content: {
+      title: 'Medical Video & Healthcare Content Creation for Doctors | HealthVeta',
+      description:
+        'Doctor-led educational reels, YouTube clinical explainers, and patient-friendly visual assets produced with clinical accuracy in just 2 hours per month.',
+    },
+    branding: {
+      title: 'Doctor Personal Branding & Medical Authority Positioning | HealthVeta',
+      description:
+        'Position physicians, surgeons, and hospital directors as trusted specialty leaders online with authority hubs, executive LinkedIn, and speaker media kits.',
+    },
+  };
+
+  const activeSeo = seoByPillar[selectedPillar];
+
   return (
     <div>
+      <SEOHead
+        title={activeSeo.title}
+        description={activeSeo.description}
+        path="/#services"
+      />
       {/* Services Header & Interactive 4-Offering Tabs */}
       <section className="bg-[#F4F8FF] pt-12 pb-10 lg:pt-16 lg:pb-12 border-b border-[#D6E4FF]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
@@ -795,14 +839,17 @@ export function ServicesPage({
                 roadmap.
               </p>
             </div>
-            <button
-              type="button"
-              onClick={() => onNavigate('contact')}
+            <a
+              href={getPageHref('contact')}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('contact');
+              }}
               className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold text-white bg-[#1D63ED] hover:bg-[#154BB8] rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               Book a Call
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </button>
+            </a>
           </div>
         </div>
       </section>

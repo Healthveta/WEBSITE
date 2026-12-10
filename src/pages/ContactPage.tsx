@@ -14,7 +14,8 @@ import {
   CustomScopeBuilder,
   ScopeModuleItem,
 } from '../components/CustomScopeBuilder';
-import { OPERATING_HOURS, PageId, SUPPORTED_COUNTRIES } from '../data/healthvetaData';
+import { SEOHead } from '../components/SEOHead';
+import { getPageHref, OPERATING_HOURS, PageId, SUPPORTED_COUNTRIES } from '../data/healthvetaData';
 
 export interface AppliedScopeDraft {
   services: string[];
@@ -179,6 +180,11 @@ export function ContactPage({
 
   return (
     <div>
+      <SEOHead
+        title="Contact HealthVeta | Book a Healthcare Website, Software or Branding Call"
+        description="Connect with HealthVeta via inquiry form, WhatsApp, or email to scope healthcare website development, custom clinic software, video content, or doctor personal branding."
+        path="/#contact"
+      />
       {/* Header Band */}
       <section className="bg-[#F4F8FF] pt-12 pb-10 lg:pt-16 lg:pb-12 border-b border-[#D6E4FF]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
@@ -288,9 +294,9 @@ export function ContactPage({
                     aria-label="Copy email address"
                   >
                     {copiedField === 'email' ? (
-                      <Check className="w-4 h-4 text-[#1D63ED]" />
+                      <Check className="w-4 h-4 text-[#1D63ED]" aria-hidden="true" />
                     ) : (
-                      <Copy className="w-4 h-4" />
+                      <Copy className="w-4 h-4" aria-hidden="true" />
                     )}
                   </button>
                 </div>
@@ -402,14 +408,17 @@ export function ContactPage({
                       >
                         Submit Another Inquiry
                       </button>
-                      <button
-                        type="button"
-                        onClick={() => onNavigate('services')}
+                      <a
+                        href={getPageHref('services')}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          onNavigate('services');
+                        }}
                         className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#1D63ED] hover:bg-[#154BB8] rounded-lg transition-colors cursor-pointer"
                       >
                         Review Service Deliverables
-                        <ArrowRight className="w-4 h-4" />
-                      </button>
+                        <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                      </a>
                     </div>
                   </div>
                 ) : (

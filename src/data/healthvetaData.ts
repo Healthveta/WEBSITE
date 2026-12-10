@@ -22,6 +22,10 @@ export const NAV_ITEMS: NavItem[] = [
   { id: 'contact', label: 'Contact Us' },
 ];
 
+export function getPageHref(page: PageId): string {
+  return `#${page}`;
+}
+
 export const SUPPORTED_COUNTRIES = [
   { name: 'India', cities: 'Mumbai, Delhi NCR, Bengaluru, Hyderabad, Chennai', zone: 'IST (UTC+5:30)' },
   {

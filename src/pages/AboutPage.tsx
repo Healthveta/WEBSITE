@@ -14,9 +14,11 @@ import {
   Video,
 } from 'lucide-react';
 import { useState } from 'react';
+import { SEOHead } from '../components/SEOHead';
 import {
   CORE_VALUES,
   EXECUTION_FRAMEWORK,
+  getPageHref,
   PageId,
   ServicePillarId,
   SUPPORTED_COUNTRIES,
@@ -35,6 +37,11 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
 
   return (
     <div>
+      <SEOHead
+        title="About HealthVeta | Healthcare Digital Agency for Doctors & Hospitals"
+        description="Discover how HealthVeta unites website development, custom healthcare software, medical content creation, and doctor personal branding across India, USA, UK, UAE, Canada, Australia, and New Zealand."
+        path="/#about"
+      />
       {/* 1. MISSION & STORY SECTION — Soft Ice Blue (#F4F8FF) */}
       <section className="bg-[#F4F8FF] pt-12 pb-14 lg:pt-16 lg:pb-20 border-b border-[#D6E4FF]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
@@ -59,21 +66,27 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-4">
-                <button
-                  type="button"
-                  onClick={() => onNavigate('services')}
+                <a
+                  href={getPageHref('services')}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('services');
+                  }}
                   className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-[#1D63ED] hover:bg-[#154BB8] rounded-lg transition-colors cursor-pointer whitespace-nowrap"
                 >
                   Explore Our 4 Offerings
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('contact')}
+                </a>
+                <a
+                  href={getPageHref('contact')}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('contact');
+                  }}
                   className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-[#0A2540] bg-white border border-[#D6E4FF] hover:border-[#1D63ED] rounded-lg transition-colors cursor-pointer whitespace-nowrap"
                 >
                   Book a Call
-                </button>
+                </a>
               </div>
             </div>
 
@@ -432,14 +445,17 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                 Markets &amp; Medical Hubs We Serve
               </h2>
             </div>
-            <button
-              type="button"
-              onClick={() => onNavigate('contact')}
+            <a
+              href={getPageHref('contact')}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('contact');
+              }}
               className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#1D63ED] hover:bg-[#154BB8] rounded-lg transition-colors cursor-pointer whitespace-nowrap self-start md:self-auto"
             >
               Book a Call
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </button>
+            </a>
           </div>
 
           <div className="bg-white border border-[#D6E4FF] rounded-2xl overflow-hidden">

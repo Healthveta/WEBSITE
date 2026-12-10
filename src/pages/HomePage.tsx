@@ -12,7 +12,9 @@ import {
   Video,
 } from 'lucide-react';
 import { useState } from 'react';
+import { SEOHead } from '../components/SEOHead';
 import {
+  getPageHref,
   HERO_FOCUS_AREAS,
   MARKET_PROFILES,
   PageId,
@@ -44,6 +46,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
   return (
     <div>
+      <SEOHead
+        title="HealthVeta | Healthcare Website Development, Custom Software & Doctor Personal Branding"
+        description="HealthVeta is a specialized healthcare digital agency offering website development, custom healthcare software, content creation, and personal branding for doctors, clinics, hospitals, and diagnostic centers in India and globally."
+        path="/"
+      />
       {/* 1. HERO SECTION — Pure Clinical White (#FFFFFF) */}
       <section className="bg-white pt-10 pb-14 lg:pt-16 lg:pb-20 border-b border-[#D6E4FF]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
@@ -66,21 +73,27 @@ export function HomePage({ onNavigate }: HomePageProps) {
               </p>
 
               <div className="flex flex-wrap items-center gap-4">
-                <button
-                  type="button"
-                  onClick={() => onNavigate('services')}
+                <a
+                  href={getPageHref('services')}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('services');
+                  }}
                   className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold text-white bg-[#1D63ED] hover:bg-[#154BB8] rounded-lg transition-colors duration-150 cursor-pointer shadow-xs whitespace-nowrap"
                 >
                   Explore Services
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('contact')}
+                </a>
+                <a
+                  href={getPageHref('contact')}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('contact');
+                  }}
                   className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold text-[#0A2540] bg-[#F4F8FF] hover:bg-[#D6E4FF]/50 border border-[#D6E4FF] rounded-lg transition-colors duration-150 cursor-pointer whitespace-nowrap"
                 >
                   Contact Us
-                </button>
+                </a>
               </div>
 
               <div className="mt-8 pt-6 border-t border-[#D6E4FF] grid grid-cols-3 gap-4 max-w-lg">
@@ -218,14 +231,17 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   <span className="text-[#0A2540]/65">
                     Built for Doctors, Clinics &amp; Hospitals
                   </span>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('services', activeFocus.id)}
+                  <a
+                    href={getPageHref('services')}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('services', activeFocus.id);
+                    }}
                     className="inline-flex items-center gap-1 font-semibold text-[#1D63ED] hover:text-[#154BB8] cursor-pointer"
                   >
                     Inspect {activeFocus.title}
                     <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                  </button>
+                  </a>
                 </div>
               </div>
             </div>
@@ -383,14 +399,17 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 Four Core Offerings Built Exclusively for Modern Healthcare
               </h2>
             </div>
-            <button
-              type="button"
-              onClick={() => onNavigate('services')}
+            <a
+              href={getPageHref('services')}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('services');
+              }}
               className="inline-flex items-center gap-2 text-sm font-semibold text-[#1D63ED] hover:text-[#154BB8] transition-colors cursor-pointer whitespace-nowrap"
             >
               View Full Service Specifications
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </button>
+            </a>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -435,14 +454,17 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   </div>
 
                   <div className="pt-4 border-t border-[#D6E4FF]">
-                    <button
-                      type="button"
-                      onClick={() => onNavigate('services', pillar.id)}
+                    <a
+                      href={getPageHref('services')}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate('services', pillar.id);
+                      }}
                       className="w-full inline-flex items-center justify-between px-4 py-2.5 text-xs font-semibold text-[#1D63ED] bg-[#F4F8FF] hover:bg-[#1D63ED] hover:text-white border border-[#D6E4FF] rounded-lg transition-colors duration-150 cursor-pointer"
                     >
                       <span>Explore {pillar.shortTitle}</span>
                       <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                    </button>
+                    </a>
                   </div>
                 </article>
               );
@@ -463,14 +485,17 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 Built Around Clinical Precision and Busy Doctor Schedules
               </h2>
             </div>
-            <button
-              type="button"
-              onClick={() => onNavigate('why-choose-us')}
+            <a
+              href={getPageHref('why-choose-us')}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('why-choose-us');
+              }}
               className="inline-flex items-center gap-2 text-sm font-semibold text-[#1D63ED] hover:text-[#154BB8] transition-colors cursor-pointer whitespace-nowrap"
             >
               See Why Doctors Choose Us
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </button>
+            </a>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -539,14 +564,17 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 Trusted by Surgeons, Specialists &amp; Hospital Directors
               </h2>
             </div>
-            <button
-              type="button"
-              onClick={() => onNavigate('reviews')}
+            <a
+              href={getPageHref('reviews')}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('reviews');
+              }}
               className="inline-flex items-center gap-2 text-sm font-semibold text-[#1D63ED] hover:text-[#154BB8] cursor-pointer whitespace-nowrap"
             >
               Read All Clinician Reviews
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </button>
+            </a>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -598,14 +626,17 @@ export function HomePage({ onNavigate }: HomePageProps) {
               </p>
             </div>
             <div className="shrink-0">
-              <button
-                type="button"
-                onClick={() => onNavigate('contact')}
+              <a
+                href={getPageHref('contact')}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('contact');
+                }}
                 className="inline-flex items-center justify-center gap-2 px-7 py-4 text-sm font-semibold text-white bg-[#1D63ED] hover:bg-[#154BB8] rounded-lg transition-colors duration-150 cursor-pointer whitespace-nowrap"
               >
                 Book a Call
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </button>
+              </a>
             </div>
           </div>
         </div>
