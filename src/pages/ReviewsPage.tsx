@@ -53,18 +53,18 @@ export function ReviewsPage({ onNavigate }: ReviewsPageProps) {
         description="Read verified reviews from surgeons, specialists, clinic founders, and hospital directors across India, USA, UK, UAE, and ANZ partnering with HealthVeta."
         path="/#reviews"
       />
-      {/* 1. SUMMARY RATING BANNER & HEADER — Soft Ice Blue (#F4F8FF) */}
-      <section className="bg-[#F4F8FF] pt-12 pb-10 lg:pt-16 lg:pb-12 border-b border-[#D6E4FF]">
+      {/* 1. SUMMARY RATING BANNER & HEADER — Off-White (#F8FAFC) */}
+      <section className="bg-[#F8FAFC] pt-12 pb-10 lg:pt-16 lg:pb-12 border-b border-[#E2E8F0]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7">
-              <div className="text-xs font-semibold uppercase tracking-wider text-[#1D63ED] mb-2">
+              <div className="text-xs font-semibold uppercase tracking-wider text-[#1D6FD6] mb-2">
                 Clinician &amp; Hospital Partner Reviews
               </div>
-              <h1 className="font-['Plus_Jakarta_Sans'] text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#0A2540] balance-text">
+              <h1 className="font-['Plus_Jakarta_Sans'] text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#0B2545] balance-text">
                 Verified Outcomes From Doctors &amp; Medical Directors Worldwide
               </h1>
-              <p className="text-base sm:text-lg text-[#0A2540]/75 mt-4 leading-relaxed">
+              <p className="text-base sm:text-lg text-[#475569] mt-4 leading-relaxed">
                 Inspect client feedback filtered by region or offering across India, USA, UK, UAE,
                 Canada, Australia, and New Zealand.
               </p>
@@ -72,13 +72,13 @@ export function ReviewsPage({ onNavigate }: ReviewsPageProps) {
 
             {/* Summary Rating Card: 4.9/5 Average Client Satisfaction */}
             <div className="lg:col-span-5">
-              <div className="bg-white border border-[#D6E4FF] rounded-2xl p-6 shadow-xs">
-                <div className="flex items-center justify-between gap-4 pb-4 border-b border-[#D6E4FF]">
+              <div className="bg-white border border-[#E2E8F0] rounded-2xl p-6 shadow-xs">
+                <div className="flex items-center justify-between gap-4 pb-4 border-b border-[#E2E8F0]">
                   <div>
-                    <div className="font-['Plus_Jakarta_Sans'] text-3xl sm:text-4xl font-bold text-[#0A2540] tabular-nums">
-                      4.9<span className="text-lg text-[#0A2540]/55"> / 5</span>
+                    <div className="font-['Plus_Jakarta_Sans'] text-3xl sm:text-4xl font-bold text-[#0B2545] tabular-nums">
+                      4.9<span className="text-lg text-[#475569]"> / 5</span>
                     </div>
-                    <div className="text-xs font-semibold text-[#1D63ED] mt-0.5">
+                    <div className="text-xs font-semibold text-[#1D6FD6] mt-0.5">
                       Client Rating Across All Regions
                     </div>
                   </div>
@@ -86,7 +86,7 @@ export function ReviewsPage({ onNavigate }: ReviewsPageProps) {
                     {[1, 2, 3, 4, 5].map((star) => (
                       <Star
                         key={star}
-                        className="w-5 h-5 fill-[#1D63ED] text-[#1D63ED]"
+                        className="w-5 h-5 fill-[#3B82F6] text-[#3B82F6]"
                         aria-hidden="true"
                       />
                     ))}
@@ -95,22 +95,22 @@ export function ReviewsPage({ onNavigate }: ReviewsPageProps) {
 
                 <div className="pt-4 grid grid-cols-3 gap-3 text-xs">
                   <div>
-                    <div className="font-['Plus_Jakarta_Sans'] text-base font-bold text-[#0A2540] tabular-nums">
+                    <div className="font-['Plus_Jakarta_Sans'] text-base font-bold text-[#0B2545] tabular-nums">
                       96%
                     </div>
-                    <div className="text-[#0A2540]/65">Partner Retention</div>
+                    <div className="text-[#475569]">Partner Retention</div>
                   </div>
                   <div>
-                    <div className="font-['Plus_Jakarta_Sans'] text-base font-bold text-[#0A2540] tabular-nums">
+                    <div className="font-['Plus_Jakarta_Sans'] text-base font-bold text-[#0B2545] tabular-nums">
                       7
                     </div>
-                    <div className="text-[#0A2540]/65">Countries Active</div>
+                    <div className="text-[#475569]">Countries Active</div>
                   </div>
                   <div>
-                    <div className="font-['Plus_Jakarta_Sans'] text-base font-bold text-[#1D63ED] tabular-nums">
+                    <div className="font-['Plus_Jakarta_Sans'] text-base font-bold text-[#1D6FD6] tabular-nums">
                       100%
                     </div>
-                    <div className="text-[#0A2540]/65">Healthcare Clients</div>
+                    <div className="text-[#475569]">Healthcare Clients</div>
                   </div>
                 </div>
               </div>
@@ -118,9 +118,9 @@ export function ReviewsPage({ onNavigate }: ReviewsPageProps) {
           </div>
 
           {/* 2. INTERACTIVE FILTER TABS (Region & Service) */}
-          <div className="mt-10 pt-6 border-t border-[#D6E4FF] space-y-3">
+          <div className="mt-10 pt-6 border-t border-[#E2E8F0] space-y-3">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#0A2540]/60 mr-1">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#475569] mr-1">
                 Region:
               </span>
               {REGION_TABS.map((tab) => {
@@ -133,8 +133,8 @@ export function ReviewsPage({ onNavigate }: ReviewsPageProps) {
                     onClick={() => setRegionFilter(tab.id)}
                     className={`px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg border transition-colors cursor-pointer whitespace-nowrap ${
                       active
-                        ? 'bg-[#1D63ED] text-white border-[#1D63ED]'
-                        : 'bg-white text-[#0A2540] border-[#D6E4FF] hover:border-[#1D63ED]'
+                        ? 'bg-[#1D6FD6] text-white border-[#1D6FD6]'
+                        : 'bg-white text-[#0F172A] border-[#E2E8F0] hover:border-[#1557B0]'
                     }`}
                   >
                     {tab.label}
@@ -144,7 +144,7 @@ export function ReviewsPage({ onNavigate }: ReviewsPageProps) {
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#0A2540]/60 mr-1">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#475569] mr-1">
                 Offering:
               </span>
               {SERVICE_TABS.map((tab) => {
@@ -157,8 +157,8 @@ export function ReviewsPage({ onNavigate }: ReviewsPageProps) {
                     onClick={() => setServiceFilter(tab.id)}
                     className={`px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg border transition-colors cursor-pointer whitespace-nowrap ${
                       active
-                        ? 'bg-[#0A2540] text-white border-[#0A2540]'
-                        : 'bg-white text-[#0A2540] border-[#D6E4FF] hover:border-[#1D63ED]'
+                        ? 'bg-[#0B2545] text-white border-[#0B2545]'
+                        : 'bg-white text-[#0F172A] border-[#E2E8F0] hover:border-[#1557B0]'
                     }`}
                   >
                     {tab.label}
@@ -170,15 +170,15 @@ export function ReviewsPage({ onNavigate }: ReviewsPageProps) {
         </div>
       </section>
 
-      {/* 3. TESTIMONIALS GRID — Pure Clinical White (#FFFFFF) */}
+      {/* 3. TESTIMONIALS GRID — Pure White (#FFFFFF) */}
       <section className="bg-white py-14 lg:py-20">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
           {filtered.length === 0 ? (
-            <div className="bg-[#F4F8FF] border border-[#D6E4FF] rounded-2xl p-10 text-center space-y-4">
-              <p className="font-['Plus_Jakarta_Sans'] text-lg font-bold text-[#0A2540]">
+            <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-2xl p-10 text-center space-y-4">
+              <p className="font-['Plus_Jakarta_Sans'] text-lg font-bold text-[#0B2545]">
                 No reviews match that exact region and service combination yet.
               </p>
-              <p className="text-sm text-[#0A2540]/70">
+              <p className="text-sm text-[#475569]">
                 Reset filters to view all verified clinician outcomes across India, USA, UK, UAE,
                 and ANZ.
               </p>
@@ -188,7 +188,7 @@ export function ReviewsPage({ onNavigate }: ReviewsPageProps) {
                   setRegionFilter('all');
                   setServiceFilter('all');
                 }}
-                className="px-5 py-2.5 text-sm font-semibold text-white bg-[#1D63ED] hover:bg-[#154BB8] rounded-lg transition-colors cursor-pointer"
+                className="px-5 py-2.5 text-sm font-semibold text-white bg-[#1D6FD6] hover:bg-[#1557B0] rounded-lg transition-colors cursor-pointer"
               >
                 Show All Reviews
               </button>
@@ -198,22 +198,22 @@ export function ReviewsPage({ onNavigate }: ReviewsPageProps) {
               {filtered.map((item) => (
                 <article
                   key={item.id}
-                  className="bg-[#F4F8FF] border border-[#D6E4FF] rounded-2xl p-6 sm:p-7 flex flex-col justify-between transition-all duration-150 hover:-translate-y-0.5 hover:border-[#1D63ED]/60 hover:shadow-xs"
+                  className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-2xl p-6 sm:p-7 flex flex-col justify-between transition-all duration-150 hover:-translate-y-0.5 hover:border-[#1557B0]/60 hover:shadow-xs"
                 >
                   <div>
                     {/* Top Row: Monogram Avatar + Name + Specialty + Org */}
-                    <div className="flex items-start gap-3.5 pb-4 border-b border-[#D6E4FF]">
+                    <div className="flex items-start gap-3.5 pb-4 border-b border-[#E2E8F0]">
                       <div
-                        className="w-12 h-12 rounded-xl bg-[#0A2540] text-white font-['Plus_Jakarta_Sans'] text-sm font-bold flex items-center justify-center shrink-0"
+                        className="w-12 h-12 rounded-xl bg-[#0B2545] text-white font-['Plus_Jakarta_Sans'] text-sm font-bold flex items-center justify-center shrink-0"
                         aria-hidden="true"
                       >
                         {item.initials}
                       </div>
                       <div className="min-w-0">
-                        <h2 className="font-['Plus_Jakarta_Sans'] text-base font-bold text-[#0A2540] leading-snug">
+                        <h2 className="font-['Plus_Jakarta_Sans'] text-base font-bold text-[#0B2545] leading-snug">
                           {item.doctorName}
                         </h2>
-                        <div className="text-xs font-semibold text-[#1D63ED] mt-0.5">
+                        <div className="text-xs font-semibold text-[#1D6FD6] mt-0.5">
                           {item.specialty}
                         </div>
                       </div>
@@ -228,42 +228,42 @@ export function ReviewsPage({ onNavigate }: ReviewsPageProps) {
                         {Array.from({ length: item.rating }).map((_, idx) => (
                           <Star
                             key={idx}
-                            className="w-3.5 h-3.5 fill-[#1D63ED] text-[#1D63ED]"
+                            className="w-3.5 h-3.5 fill-[#3B82F6] text-[#3B82F6]"
                             aria-hidden="true"
                           />
                         ))}
                       </div>
 
-                      <div className="flex items-center gap-2 text-[#0A2540]/75 font-medium">
+                      <div className="flex items-center gap-2 text-[#475569] font-medium">
                         <span>
                           {item.countryFlag} {item.city}, {item.country}
                         </span>
                         <span aria-hidden="true">·</span>
-                        <span className="text-[#1D63ED] font-semibold">
+                        <span className="text-[#1D6FD6] font-semibold">
                           {pillarLabel[item.pillar]}
                         </span>
                       </div>
                     </div>
 
                     {/* Outcome Metric */}
-                    <div className="bg-white border border-[#D6E4FF] rounded-xl px-3.5 py-2.5 mb-4 flex items-center gap-2">
+                    <div className="bg-[#EFF6FF] border border-[#DBEAFE] rounded-xl px-3.5 py-2.5 mb-4 flex items-center gap-2">
                       <CheckCircle2
-                        className="w-4 h-4 text-[#1D63ED] shrink-0"
+                        className="w-4 h-4 text-[#3B82F6] shrink-0"
                         aria-hidden="true"
                       />
-                      <span className="font-['Plus_Jakarta_Sans'] text-xs font-bold text-[#0A2540] tabular-nums">
+                      <span className="font-['Plus_Jakarta_Sans'] text-xs font-bold text-[#0B2545] tabular-nums">
                         {item.outcomeMetric}
                       </span>
                     </div>
 
                     {/* Quote */}
-                    <p className="text-sm text-[#0A2540]/85 leading-relaxed mb-5">
+                    <p className="text-sm text-[#0F172A] leading-relaxed mb-5">
                       &ldquo;{item.quote}&rdquo;
                     </p>
                   </div>
 
                   {/* Prior Baseline Footer */}
-                  <div className="pt-3.5 border-t border-[#D6E4FF] text-xs text-[#0A2540]/60">
+                  <div className="pt-3.5 border-t border-[#E2E8F0] text-xs text-[#475569]">
                     Prior Baseline: {item.beforeState}
                   </div>
                 </article>
@@ -272,12 +272,12 @@ export function ReviewsPage({ onNavigate }: ReviewsPageProps) {
           )}
 
           {/* Bottom CTA */}
-          <div className="mt-14 bg-[#0A2540] rounded-2xl p-8 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="mt-14 bg-[#0B2545] rounded-2xl p-8 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div>
               <h2 className="font-['Plus_Jakarta_Sans'] text-2xl font-bold text-white">
                 Ready to Build Your Clinic&apos;s Next Outcome Story?
               </h2>
-              <p className="text-sm text-slate-300 mt-2">
+              <p className="text-sm text-slate-200 mt-2">
                 Schedule a call tailored to your specialty and target region.
               </p>
             </div>
@@ -287,7 +287,7 @@ export function ReviewsPage({ onNavigate }: ReviewsPageProps) {
                 e.preventDefault();
                 onNavigate('contact');
               }}
-              className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold text-white bg-[#1D63ED] hover:bg-[#154BB8] rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold text-white bg-[#1D6FD6] hover:bg-[#1557B0] rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               Book a Call
               <ArrowRight className="w-4 h-4" aria-hidden="true" />

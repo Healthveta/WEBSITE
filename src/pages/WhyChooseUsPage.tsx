@@ -32,17 +32,17 @@ export function WhyChooseUsPage({ onNavigate }: WhyChooseUsPageProps) {
         description="Compare HealthVeta against generalist agencies: 100% medical focus, custom web and software engineering under one roof, and just 2 hours/month from busy doctors."
         path="/#why-choose-us"
       />
-      {/* Header — Soft Ice Blue (#F4F8FF) */}
-      <section className="bg-[#F4F8FF] pt-12 pb-12 lg:pt-16 lg:pb-16 border-b border-[#D6E4FF]">
+      {/* Header — Off-White (#F8FAFC) */}
+      <section className="bg-[#F8FAFC] pt-12 pb-12 lg:pt-16 lg:pb-16 border-b border-[#E2E8F0]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <div className="text-xs font-semibold uppercase tracking-wider text-[#1D63ED] mb-2">
+            <div className="text-xs font-semibold uppercase tracking-wider text-[#1D6FD6] mb-2">
               Why Choose HealthVeta
             </div>
-            <h1 className="font-['Plus_Jakarta_Sans'] text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#0A2540] balance-text">
+            <h1 className="font-['Plus_Jakarta_Sans'] text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#0B2545] balance-text">
               Built for Clinical Credibility, Minimal Doctor Time &amp; Full Digital Ownership
             </h1>
-            <p className="text-base sm:text-lg text-[#0A2540]/75 mt-4 leading-relaxed">
+            <p className="text-base sm:text-lg text-[#475569] mt-4 leading-relaxed">
               See why physicians, surgeons, diagnostic chains, and hospital directors across India,
               USA, UK, UAE, Canada, Australia, and New Zealand transition from generalist agencies
               to HealthVeta.
@@ -51,51 +51,51 @@ export function WhyChooseUsPage({ onNavigate }: WhyChooseUsPageProps) {
         </div>
       </section>
 
-      {/* 1. COMPARISON MATRIX TABLE — Pure Clinical White (#FFFFFF) */}
-      <section className="bg-white py-14 lg:py-20 border-b border-[#D6E4FF]">
+      {/* 1. COMPARISON MATRIX TABLE — Pure White (#FFFFFF) */}
+      <section className="bg-white py-14 lg:py-20 border-b border-[#E2E8F0]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-10">
-            <div className="text-xs font-semibold uppercase tracking-wider text-[#1D63ED] mb-2">
+            <div className="text-xs font-semibold uppercase tracking-wider text-[#1D6FD6] mb-2">
               Side-by-Side Evaluation
             </div>
-            <h2 className="font-['Plus_Jakarta_Sans'] text-2xl sm:text-3xl font-bold tracking-tight text-[#0A2540]">
+            <h2 className="font-['Plus_Jakarta_Sans'] text-2xl sm:text-3xl font-bold tracking-tight text-[#0B2545]">
               Generic Marketing Agencies vs. HealthVeta
             </h2>
-            <p className="text-sm sm:text-base text-[#0A2540]/75 mt-2">
+            <p className="text-sm sm:text-base text-[#475569] mt-2">
               Six critical criteria that determine whether your online presence actually converts
               high-trust patient consultations.
             </p>
           </div>
 
-          <div className="border border-[#D6E4FF] rounded-2xl overflow-hidden shadow-xs">
+          <div className="border border-[#E2E8F0] rounded-2xl overflow-hidden shadow-xs">
             {/* Table Header */}
-            <div className="grid grid-cols-1 md:grid-cols-12 bg-[#0A2540] text-white text-xs font-semibold uppercase tracking-wider">
+            <div className="grid grid-cols-1 md:grid-cols-12 bg-[#0B2545] text-white text-xs font-semibold uppercase tracking-wider">
               <div className="md:col-span-4 p-5">Evaluation Criterion</div>
-              <div className="md:col-span-4 p-5 border-t md:border-t-0 md:border-l border-white/10 text-slate-300">
+              <div className="md:col-span-4 p-5 border-t md:border-t-0 md:border-l border-white/15 text-slate-200">
                 Generalist Agencies
               </div>
-              <div className="md:col-span-4 p-5 border-t md:border-t-0 md:border-l border-white/10 bg-[#1D63ED]">
+              <div className="md:col-span-4 p-5 border-t md:border-t-0 md:border-l border-white/15 bg-[#1D6FD6]">
                 HealthVeta
               </div>
             </div>
 
             {/* 6 Criteria Rows */}
-            <div className="divide-y divide-[#D6E4FF]">
+            <div className="divide-y divide-[#E2E8F0]">
               {WHY_COMPARISON_MATRIX.map((row) => (
                 <div key={row.criterion} className="grid grid-cols-1 md:grid-cols-12 text-sm">
-                  <div className="md:col-span-4 p-5 font-['Plus_Jakarta_Sans'] font-bold text-[#0A2540] bg-[#F4F8FF]/60 flex items-center">
+                  <div className="md:col-span-4 p-5 font-['Plus_Jakarta_Sans'] font-bold text-[#0B2545] bg-[#F8FAFC] flex items-center">
                     {row.criterion}
                   </div>
-                  <div className="md:col-span-4 p-5 border-t md:border-t-0 md:border-l border-[#D6E4FF] flex items-start gap-2.5 text-[#0A2540]/65 bg-white">
+                  <div className="md:col-span-4 p-5 border-t md:border-t-0 md:border-l border-[#E2E8F0] flex items-start gap-2.5 text-[#475569] bg-white">
                     <XCircle
                       className="w-4 h-4 text-slate-400 shrink-0 mt-0.5"
                       aria-hidden="true"
                     />
                     <span>{row.generic}</span>
                   </div>
-                  <div className="md:col-span-4 p-5 border-t md:border-t-0 md:border-l border-[#D6E4FF] bg-[#F4F8FF]/45 flex items-start gap-2.5 text-[#0A2540] font-medium">
+                  <div className="md:col-span-4 p-5 border-t md:border-t-0 md:border-l border-[#E2E8F0] bg-[#EFF6FF]/65 flex items-start gap-2.5 text-[#0F172A] font-medium">
                     <CheckCircle2
-                      className="w-4 h-4 text-[#1D63ED] shrink-0 mt-0.5"
+                      className="w-4 h-4 text-[#3B82F6] shrink-0 mt-0.5"
                       aria-hidden="true"
                     />
                     <span>{row.healthveta}</span>
@@ -107,15 +107,15 @@ export function WhyChooseUsPage({ onNavigate }: WhyChooseUsPageProps) {
         </div>
       </section>
 
-      {/* 2. 6 STRATEGIC ADVANTAGES GRID — Soft Ice Blue (#F4F8FF) */}
-      <section className="bg-[#F4F8FF] py-16 lg:py-20 border-b border-[#D6E4FF]">
+      {/* 2. 6 STRATEGIC ADVANTAGES GRID — Off-White (#F8FAFC) */}
+      <section className="bg-[#F8FAFC] py-16 lg:py-20 border-b border-[#E2E8F0]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div className="max-w-2xl">
-              <div className="text-xs font-semibold uppercase tracking-wider text-[#1D63ED] mb-2">
+              <div className="text-xs font-semibold uppercase tracking-wider text-[#1D6FD6] mb-2">
                 Strategic Advantages
               </div>
-              <h2 className="font-['Plus_Jakarta_Sans'] text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#0A2540] balance-text">
+              <h2 className="font-['Plus_Jakarta_Sans'] text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#0B2545] balance-text">
                 Why Leading Clinicians in India &amp; Abroad Partner With Us
               </h2>
             </div>
@@ -125,7 +125,7 @@ export function WhyChooseUsPage({ onNavigate }: WhyChooseUsPageProps) {
                 e.preventDefault();
                 onNavigate('services');
               }}
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#1D63ED] hover:text-[#154BB8] cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#1D6FD6] hover:text-[#1557B0] cursor-pointer whitespace-nowrap"
             >
               Inspect Service Deliverables
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -138,21 +138,21 @@ export function WhyChooseUsPage({ onNavigate }: WhyChooseUsPageProps) {
               return (
                 <article
                   key={adv.title}
-                  className="bg-white border border-[#D6E4FF] rounded-2xl p-6 sm:p-7 flex flex-col justify-between transition-all duration-150 hover:-translate-y-0.5 hover:border-[#1D63ED]/60 hover:shadow-xs"
+                  className="bg-white border border-[#E2E8F0] rounded-2xl p-6 sm:p-7 flex flex-col justify-between transition-all duration-150 hover:-translate-y-0.5 hover:border-[#1557B0]/60 hover:shadow-xs"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-5">
-                      <span className="font-['Plus_Jakarta_Sans'] text-sm font-bold text-[#1D63ED] tabular-nums">
+                      <span className="font-['Plus_Jakarta_Sans'] text-sm font-bold text-[#1D6FD6] tabular-nums">
                         {adv.number}.
                       </span>
-                      <div className="w-10 h-10 rounded-lg bg-[#F4F8FF] border border-[#D6E4FF] flex items-center justify-center text-[#1D63ED]">
+                      <div className="w-10 h-10 rounded-lg bg-[#EFF6FF] border border-[#DBEAFE] flex items-center justify-center text-[#3B82F6]">
                         <Icon className="w-5 h-5" aria-hidden="true" />
                       </div>
                     </div>
-                    <h3 className="font-['Plus_Jakarta_Sans'] text-lg font-bold text-[#0A2540] mb-2.5 leading-snug">
+                    <h3 className="font-['Plus_Jakarta_Sans'] text-lg font-bold text-[#0B2545] mb-2.5 leading-snug">
                       {adv.title}
                     </h3>
-                    <p className="text-sm text-[#0A2540]/75 leading-relaxed">{adv.detail}</p>
+                    <p className="text-sm text-[#475569] leading-relaxed">{adv.detail}</p>
                   </div>
                 </article>
               );
@@ -164,12 +164,12 @@ export function WhyChooseUsPage({ onNavigate }: WhyChooseUsPageProps) {
       {/* Bottom CTA — Pure White (#FFFFFF) */}
       <section className="bg-white py-14">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-[#0A2540] rounded-2xl p-8 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="bg-[#0B2545] rounded-2xl p-8 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div>
               <h2 className="font-['Plus_Jakarta_Sans'] text-2xl font-bold text-white">
                 Want a Side-by-Side Audit of Your Website, Software, Content or Personal Brand?
               </h2>
-              <p className="text-sm text-slate-300 mt-2 max-w-2xl">
+              <p className="text-sm text-slate-200 mt-2 max-w-2xl">
                 We review your website performance, portal workflows, and physician authority live
                 on a 30-minute call.
               </p>
@@ -180,7 +180,7 @@ export function WhyChooseUsPage({ onNavigate }: WhyChooseUsPageProps) {
                 e.preventDefault();
                 onNavigate('contact');
               }}
-              className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold text-white bg-[#1D63ED] hover:bg-[#154BB8] rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold text-white bg-[#1D6FD6] hover:bg-[#1557B0] rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               Book a Call
               <ArrowRight className="w-4 h-4" aria-hidden="true" />

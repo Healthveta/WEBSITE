@@ -20,7 +20,7 @@ export function FloatingQuickAction({ activePage, onNavigate }: FloatingQuickAct
           onNavigate('contact');
         }}
         aria-label="Quick Contact — Go to Contact Us page"
-        className="inline-flex items-center gap-2 px-4 py-3 rounded-full bg-[#1D63ED] hover:bg-[#154BB8] text-white text-xs sm:text-sm font-semibold shadow-lg transition-all duration-150 hover:-translate-y-0.5 cursor-pointer border border-white/20"
+        className="inline-flex items-center gap-2 px-4 py-3 rounded-full bg-[#1D6FD6] hover:bg-[#1557B0] text-white text-xs sm:text-sm font-semibold shadow-lg transition-all duration-150 hover:-translate-y-0.5 cursor-pointer border border-[#DBEAFE]/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#1D6FD6]"
       >
         <MessageSquare className="w-4 h-4 shrink-0" aria-hidden="true" />
         <span className="whitespace-nowrap">Quick Contact</span>

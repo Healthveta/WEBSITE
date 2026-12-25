@@ -51,22 +51,22 @@ export function HomePage({ onNavigate }: HomePageProps) {
         description="HealthVeta is a specialized healthcare digital agency offering website development, custom healthcare software, content creation, and personal branding for doctors, clinics, hospitals, and diagnostic centers in India and globally."
         path="/"
       />
-      {/* 1. HERO SECTION — Pure Clinical White (#FFFFFF) */}
-      <section className="bg-white pt-10 pb-14 lg:pt-16 lg:pb-20 border-b border-[#D6E4FF]">
+      {/* 1. HERO SECTION — Pure White (#FFFFFF) */}
+      <section className="bg-white pt-10 pb-14 lg:pt-16 lg:pb-20 border-b border-[#E2E8F0]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
             {/* Left Copy Column */}
             <div className="lg:col-span-6 flex flex-col justify-center">
-              <div className="flex items-center gap-2 text-xs font-semibold tracking-[0.08em] uppercase text-[#1D63ED] mb-4">
-                <Globe2 className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <div className="flex items-center gap-2 text-xs font-semibold tracking-[0.08em] uppercase text-[#1D6FD6] mb-4">
+                <Globe2 className="w-4 h-4 text-[#3B82F6] shrink-0" aria-hidden="true" />
                 <span>For Doctors &amp; Hospitals in India &amp; Abroad</span>
               </div>
 
-              <h1 className="font-['Plus_Jakarta_Sans'] text-[clamp(2.2rem,3.6vw,3.35rem)] font-bold tracking-tight leading-[1.1] text-[#0A2540] balance-text mb-5">
+              <h1 className="font-['Plus_Jakarta_Sans'] text-[clamp(2.2rem,3.6vw,3.35rem)] font-bold tracking-tight leading-[1.1] text-[#0B2545] balance-text mb-5">
                 Websites, Custom Software, Content &amp; Personal Branding for Healthcare.
               </h1>
 
-              <p className="text-base sm:text-lg text-[#0A2540]/75 leading-relaxed max-w-xl mb-8">
+              <p className="text-base sm:text-lg text-[#475569] leading-relaxed max-w-xl mb-8">
                 HealthVeta is a dedicated healthcare digital agency serving doctors, clinics, and
                 hospitals across India, USA, UK, UAE, Canada, Australia, and New Zealand&mdash;combining
                 all your essential digital growth tools under one roof.
@@ -79,7 +79,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     e.preventDefault();
                     onNavigate('services');
                   }}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold text-white bg-[#1D63ED] hover:bg-[#154BB8] rounded-lg transition-colors duration-150 cursor-pointer shadow-xs whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold text-white bg-[#1D6FD6] hover:bg-[#1557B0] rounded-lg transition-colors duration-150 cursor-pointer shadow-xs whitespace-nowrap"
                 >
                   Explore Services
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -90,48 +90,48 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     e.preventDefault();
                     onNavigate('contact');
                   }}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold text-[#0A2540] bg-[#F4F8FF] hover:bg-[#D6E4FF]/50 border border-[#D6E4FF] rounded-lg transition-colors duration-150 cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold text-[#0B2545] bg-[#F8FAFC] hover:bg-[#EFF6FF] border border-[#E2E8F0] hover:border-[#DBEAFE] rounded-lg transition-colors duration-150 cursor-pointer whitespace-nowrap"
                 >
                   Contact Us
                 </a>
               </div>
 
-              <div className="mt-8 pt-6 border-t border-[#D6E4FF] grid grid-cols-3 gap-4 max-w-lg">
+              <div className="mt-8 pt-6 border-t border-[#E2E8F0] grid grid-cols-3 gap-4 max-w-lg">
                 <div>
-                  <div className="font-['Plus_Jakarta_Sans'] text-xl sm:text-2xl font-bold text-[#0A2540] tabular-nums">
+                  <div className="font-['Plus_Jakarta_Sans'] text-xl sm:text-2xl font-bold text-[#0B2545] tabular-nums">
                     4
                   </div>
-                  <div className="text-xs text-[#0A2540]/65 mt-0.5">Core Agency Offerings</div>
+                  <div className="text-xs text-[#475569] mt-0.5">Core Agency Offerings</div>
                 </div>
                 <div>
-                  <div className="font-['Plus_Jakarta_Sans'] text-xl sm:text-2xl font-bold text-[#0A2540] tabular-nums">
+                  <div className="font-['Plus_Jakarta_Sans'] text-xl sm:text-2xl font-bold text-[#0B2545] tabular-nums">
                     7+
                   </div>
-                  <div className="text-xs text-[#0A2540]/65 mt-0.5">Countries Served</div>
+                  <div className="text-xs text-[#475569] mt-0.5">Countries Served</div>
                 </div>
                 <div>
-                  <div className="font-['Plus_Jakarta_Sans'] text-xl sm:text-2xl font-bold text-[#0A2540] tabular-nums">
+                  <div className="font-['Plus_Jakarta_Sans'] text-xl sm:text-2xl font-bold text-[#0B2545] tabular-nums">
                     100%
                   </div>
-                  <div className="text-xs text-[#0A2540]/65 mt-0.5">Healthcare Focused</div>
+                  <div className="text-xs text-[#475569] mt-0.5">Healthcare Focused</div>
                 </div>
               </div>
             </div>
 
             {/* Right UI Preview Panel Showcasing the 4 Focus Areas */}
             <div className="lg:col-span-6 flex items-stretch">
-              <div className="w-full bg-[#F4F8FF] border border-[#D6E4FF] rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col justify-between">
+              <div className="w-full bg-[#F8FAFC] border border-[#E2E8F0] rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col justify-between">
                 {/* Panel Header */}
-                <div className="flex items-center justify-between gap-3 pb-4 border-b border-[#D6E4FF]">
+                <div className="flex items-center justify-between gap-3 pb-4 border-b border-[#E2E8F0]">
                   <div>
-                    <div className="text-xs font-semibold uppercase tracking-wider text-[#1D63ED]">
+                    <div className="text-xs font-semibold uppercase tracking-wider text-[#1D6FD6]">
                       HealthVeta Agency Overview
                     </div>
-                    <div className="font-['Plus_Jakarta_Sans'] text-base font-bold text-[#0A2540] mt-0.5">
+                    <div className="font-['Plus_Jakarta_Sans'] text-base font-bold text-[#0B2545] mt-0.5">
                       4 Focused Healthcare Solutions
                     </div>
                   </div>
-                  <span className="text-xs font-semibold text-[#0A2540]/65 tabular-nums">
+                  <span className="text-xs font-semibold text-[#475569] tabular-nums">
                     {activeFocus.number} / 04
                   </span>
                 </div>
@@ -149,20 +149,20 @@ export function HomePage({ onNavigate }: HomePageProps) {
                         aria-pressed={active}
                         className={`text-left p-3 rounded-xl border transition-all duration-150 cursor-pointer flex items-center gap-2.5 ${
                           active
-                            ? 'bg-[#1D63ED] text-white border-[#1D63ED] shadow-xs'
-                            : 'bg-white text-[#0A2540] border-[#D6E4FF] hover:border-[#1D63ED]/60'
+                            ? 'bg-[#1D6FD6] text-white border-[#1D6FD6] shadow-xs'
+                            : 'bg-white text-[#0F172A] border-[#E2E8F0] hover:border-[#1557B0]/60'
                         }`}
                       >
                         <Icon
                           className={`w-4 h-4 shrink-0 ${
-                            active ? 'text-white' : 'text-[#1D63ED]'
+                            active ? 'text-white' : 'text-[#3B82F6]'
                           }`}
                           aria-hidden="true"
                         />
                         <div className="min-w-0">
                           <div
                             className={`text-[10px] font-semibold tabular-nums ${
-                              active ? 'text-[#D6E4FF]' : 'text-[#1D63ED]'
+                              active ? 'text-[#EFF6FF]' : 'text-[#1D6FD6]'
                             }`}
                           >
                             {area.number}.
@@ -177,36 +177,36 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 </div>
 
                 {/* Active Focus Area Preview Box */}
-                <div className="bg-white border border-[#D6E4FF] rounded-xl p-5 space-y-4">
+                <div className="bg-white border border-[#E2E8F0] rounded-xl p-5 space-y-4">
                   <div className="flex items-start justify-between gap-4">
                     <div>
-                      <div className="text-[11px] font-semibold uppercase tracking-wider text-[#1D63ED]">
+                      <div className="text-[11px] font-semibold uppercase tracking-wider text-[#1D6FD6]">
                         {activeFocus.number}. {activeFocus.title}
                       </div>
-                      <h2 className="font-['Plus_Jakarta_Sans'] text-lg font-bold text-[#0A2540] mt-0.5">
+                      <h2 className="font-['Plus_Jakarta_Sans'] text-lg font-bold text-[#0B2545] mt-0.5">
                         {activeFocus.headline}
                       </h2>
                     </div>
-                    <div className="w-9 h-9 rounded-lg bg-[#F4F8FF] border border-[#D6E4FF] flex items-center justify-center text-[#1D63ED] shrink-0">
+                    <div className="w-9 h-9 rounded-lg bg-[#EFF6FF] border border-[#DBEAFE] flex items-center justify-center text-[#3B82F6] shrink-0">
                       <ActiveFocusIcon className="w-4 h-4" aria-hidden="true" />
                     </div>
                   </div>
 
                   {/* Two Benchmark Metrics */}
                   <div className="grid grid-cols-2 gap-3">
-                    <div className="bg-[#F4F8FF] border border-[#D6E4FF] rounded-lg p-3">
-                      <div className="font-['Plus_Jakarta_Sans'] text-xl font-bold text-[#1D63ED] tabular-nums">
+                    <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg p-3">
+                      <div className="font-['Plus_Jakarta_Sans'] text-xl font-bold text-[#1D6FD6] tabular-nums">
                         {activeFocus.metricValue}
                       </div>
-                      <div className="text-[11px] text-[#0A2540]/70 mt-0.5">
+                      <div className="text-[11px] text-[#475569] mt-0.5">
                         {activeFocus.metricLabel}
                       </div>
                     </div>
-                    <div className="bg-[#F4F8FF] border border-[#D6E4FF] rounded-lg p-3">
-                      <div className="font-['Plus_Jakarta_Sans'] text-xl font-bold text-[#0A2540] tabular-nums">
+                    <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg p-3">
+                      <div className="font-['Plus_Jakarta_Sans'] text-xl font-bold text-[#0B2545] tabular-nums">
                         {activeFocus.secondaryValue}
                       </div>
-                      <div className="text-[11px] text-[#0A2540]/70 mt-0.5">
+                      <div className="text-[11px] text-[#475569] mt-0.5">
                         {activeFocus.secondaryLabel}
                       </div>
                     </div>
@@ -215,9 +215,9 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   {/* 3 Concise Highlights */}
                   <ul className="space-y-2 pt-1">
                     {activeFocus.highlights.map((item) => (
-                      <li key={item} className="flex items-start gap-2 text-xs text-[#0A2540]/85">
+                      <li key={item} className="flex items-start gap-2 text-xs text-[#0F172A]">
                         <CheckCircle2
-                          className="w-3.5 h-3.5 text-[#1D63ED] shrink-0 mt-0.5"
+                          className="w-3.5 h-3.5 text-[#3B82F6] shrink-0 mt-0.5"
                           aria-hidden="true"
                         />
                         <span>{item}</span>
@@ -227,8 +227,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 </div>
 
                 {/* Panel Footer Action */}
-                <div className="mt-4 pt-3.5 border-t border-[#D6E4FF] flex items-center justify-between text-xs">
-                  <span className="text-[#0A2540]/65">
+                <div className="mt-4 pt-3.5 border-t border-[#E2E8F0] flex items-center justify-between text-xs">
+                  <span className="text-[#475569]">
                     Built for Doctors, Clinics &amp; Hospitals
                   </span>
                   <a
@@ -237,7 +237,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                       e.preventDefault();
                       onNavigate('services', activeFocus.id);
                     }}
-                    className="inline-flex items-center gap-1 font-semibold text-[#1D63ED] hover:text-[#154BB8] cursor-pointer"
+                    className="inline-flex items-center gap-1 font-semibold text-[#1D6FD6] hover:text-[#1557B0] cursor-pointer"
                   >
                     Inspect {activeFocus.title}
                     <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -249,20 +249,20 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* 2. GLOBAL TRUST BAR — Soft Ice Blue (#F4F8FF) */}
-      <section className="bg-[#F4F8FF] border-b border-[#D6E4FF]">
+      {/* 2. GLOBAL TRUST BAR — Off-White (#F8FAFC) */}
+      <section className="bg-[#F8FAFC] border-b border-[#E2E8F0]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-5">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-8 text-sm font-medium text-[#0A2540]">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-8 text-sm font-medium text-[#0F172A]">
             <div className="flex items-center gap-3">
-              <ShieldCheck className="w-5 h-5 text-[#1D63ED] shrink-0" aria-hidden="true" />
+              <ShieldCheck className="w-5 h-5 text-[#3B82F6] shrink-0" aria-hidden="true" />
               <span>HIPAA &amp; GDPR Aware Workflows</span>
             </div>
             <div className="flex items-center gap-3 md:justify-center">
-              <Clock className="w-5 h-5 text-[#1D63ED] shrink-0" aria-hidden="true" />
+              <Clock className="w-5 h-5 text-[#3B82F6] shrink-0" aria-hidden="true" />
               <span>Multi-Timezone Delivery (IST · GMT · EST · GST · AEST)</span>
             </div>
             <div className="flex items-center gap-3 md:justify-end">
-              <Activity className="w-5 h-5 text-[#1D63ED] shrink-0" aria-hidden="true" />
+              <Activity className="w-5 h-5 text-[#3B82F6] shrink-0" aria-hidden="true" />
               <span>100% Healthcare Focused Agency</span>
             </div>
           </div>
@@ -270,14 +270,14 @@ export function HomePage({ onNavigate }: HomePageProps) {
       </section>
 
       {/* 3. REGION & PRACTICE SWITCHER — Pure White (#FFFFFF) */}
-      <section className="bg-white py-16 lg:py-20 border-b border-[#D6E4FF]">
+      <section className="bg-white py-16 lg:py-20 border-b border-[#E2E8F0]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
             <div className="max-w-2xl">
-              <div className="text-xs font-semibold uppercase tracking-wider text-[#1D63ED] mb-2">
+              <div className="text-xs font-semibold uppercase tracking-wider text-[#1D6FD6] mb-2">
                 Region &amp; Practice Switcher
               </div>
-              <h2 className="font-['Plus_Jakarta_Sans'] text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#0A2540] balance-text">
+              <h2 className="font-['Plus_Jakarta_Sans'] text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#0B2545] balance-text">
                 How Our Work Adapts to India &amp; International Healthcare Markets
               </h2>
             </div>
@@ -286,7 +286,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
             <div
               role="tablist"
               aria-label="Select Healthcare Market"
-              className="inline-flex flex-wrap sm:flex-nowrap gap-1 p-1.5 bg-[#F4F8FF] border border-[#D6E4FF] rounded-xl self-start lg:self-auto max-w-full"
+              className="inline-flex flex-wrap sm:flex-nowrap gap-1 p-1.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl self-start lg:self-auto max-w-full"
             >
               <button
                 type="button"
@@ -295,8 +295,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 onClick={() => setActiveMarket('india')}
                 className={`px-3.5 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
                   activeMarket === 'india'
-                    ? 'bg-[#1D63ED] text-white shadow-xs'
-                    : 'text-[#0A2540]/75 hover:text-[#0A2540]'
+                    ? 'bg-[#1D6FD6] text-white shadow-xs'
+                    : 'text-[#475569] hover:text-[#0B2545]'
                 }`}
               >
                 India
@@ -308,8 +308,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 onClick={() => setActiveMarket('international')}
                 className={`px-3.5 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
                   activeMarket === 'international'
-                    ? 'bg-[#1D63ED] text-white shadow-xs'
-                    : 'text-[#0A2540]/75 hover:text-[#0A2540]'
+                    ? 'bg-[#1D6FD6] text-white shadow-xs'
+                    : 'text-[#475569] hover:text-[#0B2545]'
                 }`}
               >
                 USA, UK, UAE, Canada, Australia &amp; NZ
@@ -318,26 +318,26 @@ export function HomePage({ onNavigate }: HomePageProps) {
           </div>
 
           {/* Market Content Panel */}
-          <div className="bg-[#F4F8FF] border border-[#D6E4FF] rounded-2xl p-6 sm:p-8 lg:p-10">
+          <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-2xl p-6 sm:p-8 lg:p-10">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
               <div className="lg:col-span-5 flex flex-col justify-between space-y-6">
                 <div>
-                  <div className="text-xs font-semibold uppercase tracking-wider text-[#1D63ED]">
+                  <div className="text-xs font-semibold uppercase tracking-wider text-[#1D6FD6]">
                     {market.subtitle}
                   </div>
-                  <h3 className="font-['Plus_Jakarta_Sans'] text-2xl font-bold text-[#0A2540] mt-1">
+                  <h3 className="font-['Plus_Jakarta_Sans'] text-2xl font-bold text-[#0B2545] mt-1">
                     {market.title}
                   </h3>
-                  <p className="text-sm sm:text-base text-[#0A2540]/80 leading-relaxed mt-3">
+                  <p className="text-sm sm:text-base text-[#475569] leading-relaxed mt-3">
                     {market.summary}
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-[#D6E4FF]">
-                  <div className="text-xs font-semibold uppercase tracking-wider text-[#1D63ED]">
+                <div className="pt-4 border-t border-[#E2E8F0]">
+                  <div className="text-xs font-semibold uppercase tracking-wider text-[#1D6FD6]">
                     Regional Adaptation
                   </div>
-                  <p className="text-sm text-[#0A2540] font-medium mt-1.5 leading-relaxed">
+                  <p className="text-sm text-[#0F172A] font-medium mt-1.5 leading-relaxed">
                     {market.adaptation}
                   </p>
                 </div>
@@ -348,17 +348,17 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   {market.highlights.map((item) => (
                     <div
                       key={item.title}
-                      className="bg-white border border-[#D6E4FF] rounded-xl p-5 flex items-start gap-3.5 transition-all duration-150 hover:-translate-y-0.5 hover:border-[#1D63ED]/60"
+                      className="bg-white border border-[#E2E8F0] rounded-xl p-5 flex items-start gap-3.5 transition-all duration-150 hover:-translate-y-0.5 hover:border-[#1557B0]/60"
                     >
                       <CheckCircle2
-                        className="w-5 h-5 text-[#1D63ED] shrink-0 mt-0.5"
+                        className="w-5 h-5 text-[#3B82F6] shrink-0 mt-0.5"
                         aria-hidden="true"
                       />
                       <div>
-                        <h4 className="font-['Plus_Jakarta_Sans'] text-base font-bold text-[#0A2540]">
+                        <h4 className="font-['Plus_Jakarta_Sans'] text-base font-bold text-[#0B2545]">
                           {item.title}
                         </h4>
-                        <p className="text-sm text-[#0A2540]/75 mt-1 leading-relaxed">
+                        <p className="text-sm text-[#475569] mt-1 leading-relaxed">
                           {item.detail}
                         </p>
                       </div>
@@ -370,12 +370,12 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   {market.metrics.map((metric) => (
                     <div
                       key={metric.label}
-                      className="bg-white border border-[#D6E4FF] rounded-xl p-4"
+                      className="bg-white border border-[#E2E8F0] rounded-xl p-4"
                     >
-                      <div className="font-['Plus_Jakarta_Sans'] text-2xl font-bold text-[#1D63ED] tabular-nums">
+                      <div className="font-['Plus_Jakarta_Sans'] text-2xl font-bold text-[#1D6FD6] tabular-nums">
                         {metric.value}
                       </div>
-                      <div className="text-xs text-[#0A2540]/75 mt-1 leading-snug">
+                      <div className="text-xs text-[#475569] mt-1 leading-snug">
                         {metric.label}
                       </div>
                     </div>
@@ -387,15 +387,15 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* 4. 4-CARD OVERVIEW OF THE 4 STRICT OFFERINGS — Soft Ice Blue (#F4F8FF) */}
-      <section className="bg-[#F4F8FF] py-16 lg:py-20 border-b border-[#D6E4FF]">
+      {/* 4. 4-CARD OVERVIEW OF THE 4 STRICT OFFERINGS — Off-White (#F8FAFC) */}
+      <section className="bg-[#F8FAFC] py-16 lg:py-20 border-b border-[#E2E8F0]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div className="max-w-2xl">
-              <div className="text-xs font-semibold uppercase tracking-wider text-[#1D63ED] mb-2">
+              <div className="text-xs font-semibold uppercase tracking-wider text-[#1D6FD6] mb-2">
                 Focused Healthcare Scope
               </div>
-              <h2 className="font-['Plus_Jakarta_Sans'] text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#0A2540] balance-text">
+              <h2 className="font-['Plus_Jakarta_Sans'] text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#0B2545] balance-text">
                 Four Core Offerings Built Exclusively for Modern Healthcare
               </h2>
             </div>
@@ -405,7 +405,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 e.preventDefault();
                 onNavigate('services');
               }}
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#1D63ED] hover:text-[#154BB8] transition-colors cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#1D6FD6] hover:text-[#1557B0] transition-colors cursor-pointer whitespace-nowrap"
             >
               View Full Service Specifications
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -418,33 +418,33 @@ export function HomePage({ onNavigate }: HomePageProps) {
               return (
                 <article
                   key={pillar.id}
-                  className="bg-white border border-[#D6E4FF] rounded-2xl p-6 flex flex-col justify-between transition-all duration-150 hover:-translate-y-0.5 hover:border-[#1D63ED]/60 hover:shadow-xs"
+                  className="bg-white border border-[#E2E8F0] rounded-2xl p-6 flex flex-col justify-between transition-all duration-150 hover:-translate-y-0.5 hover:border-[#1557B0]/60 hover:shadow-xs"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-5">
-                      <span className="font-['Plus_Jakarta_Sans'] text-sm font-bold text-[#1D63ED] tabular-nums">
+                      <span className="font-['Plus_Jakarta_Sans'] text-sm font-bold text-[#1D6FD6] tabular-nums">
                         {pillar.number}.
                       </span>
-                      <div className="w-10 h-10 rounded-lg bg-[#F4F8FF] border border-[#D6E4FF] flex items-center justify-center text-[#1D63ED]">
+                      <div className="w-10 h-10 rounded-lg bg-[#EFF6FF] border border-[#DBEAFE] flex items-center justify-center text-[#3B82F6]">
                         <Icon className="w-5 h-5" aria-hidden="true" />
                       </div>
                     </div>
 
-                    <h3 className="font-['Plus_Jakarta_Sans'] text-lg font-bold text-[#0A2540] mb-2.5">
+                    <h3 className="font-['Plus_Jakarta_Sans'] text-lg font-bold text-[#0B2545] mb-2.5">
                       {pillar.title}
                     </h3>
-                    <p className="text-sm text-[#0A2540]/75 leading-relaxed mb-5">
+                    <p className="text-sm text-[#475569] leading-relaxed mb-5">
                       {pillar.tagline}
                     </p>
 
-                    <div className="pt-4 border-t border-[#D6E4FF] space-y-2 mb-6">
+                    <div className="pt-4 border-t border-[#E2E8F0] space-y-2 mb-6">
                       {pillar.whatWeBuild.map((item) => (
                         <div
                           key={item.title}
-                          className="flex items-start gap-2 text-xs text-[#0A2540]/85"
+                          className="flex items-start gap-2 text-xs text-[#0F172A]"
                         >
                           <CheckCircle2
-                            className="w-3.5 h-3.5 text-[#1D63ED] shrink-0 mt-0.5"
+                            className="w-3.5 h-3.5 text-[#3B82F6] shrink-0 mt-0.5"
                             aria-hidden="true"
                           />
                           <span>{item.title}</span>
@@ -453,14 +453,14 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     </div>
                   </div>
 
-                  <div className="pt-4 border-t border-[#D6E4FF]">
+                  <div className="pt-4 border-t border-[#E2E8F0]">
                     <a
                       href={getPageHref('services')}
                       onClick={(e) => {
                         e.preventDefault();
                         onNavigate('services', pillar.id);
                       }}
-                      className="w-full inline-flex items-center justify-between px-4 py-2.5 text-xs font-semibold text-[#1D63ED] bg-[#F4F8FF] hover:bg-[#1D63ED] hover:text-white border border-[#D6E4FF] rounded-lg transition-colors duration-150 cursor-pointer"
+                      className="w-full inline-flex items-center justify-between px-4 py-2.5 text-xs font-semibold text-[#1D6FD6] bg-[#EFF6FF] hover:bg-[#1D6FD6] hover:text-white border border-[#DBEAFE] hover:border-[#1D6FD6] rounded-lg transition-colors duration-150 cursor-pointer"
                     >
                       <span>Explore {pillar.shortTitle}</span>
                       <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -474,14 +474,14 @@ export function HomePage({ onNavigate }: HomePageProps) {
       </section>
 
       {/* 5. WHY CHOOSE HEALTHVETA (3-POINT PREVIEW) — Pure White (#FFFFFF) */}
-      <section className="bg-white py-16 lg:py-20 border-b border-[#D6E4FF]">
+      <section className="bg-white py-16 lg:py-20 border-b border-[#E2E8F0]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div className="max-w-2xl">
-              <div className="text-xs font-semibold uppercase tracking-wider text-[#1D63ED] mb-2">
+              <div className="text-xs font-semibold uppercase tracking-wider text-[#1D6FD6] mb-2">
                 Why Choose HealthVeta
               </div>
-              <h2 className="font-['Plus_Jakarta_Sans'] text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#0A2540] balance-text">
+              <h2 className="font-['Plus_Jakarta_Sans'] text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#0B2545] balance-text">
                 Built Around Clinical Precision and Busy Doctor Schedules
               </h2>
             </div>
@@ -491,7 +491,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 e.preventDefault();
                 onNavigate('why-choose-us');
               }}
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#1D63ED] hover:text-[#154BB8] transition-colors cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#1D6FD6] hover:text-[#1557B0] transition-colors cursor-pointer whitespace-nowrap"
             >
               See Why Doctors Choose Us
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -526,22 +526,22 @@ export function HomePage({ onNavigate }: HomePageProps) {
               return (
                 <article
                   key={point.title}
-                  className="bg-[#F4F8FF] border border-[#D6E4FF] rounded-2xl p-6 flex flex-col justify-between transition-all duration-150 hover:-translate-y-0.5 hover:border-[#1D63ED]/60 hover:shadow-xs"
+                  className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-2xl p-6 flex flex-col justify-between transition-all duration-150 hover:-translate-y-0.5 hover:border-[#1557B0]/60 hover:shadow-xs"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-3 mb-5">
-                      <div className="w-11 h-11 rounded-xl bg-white border border-[#D6E4FF] flex items-center justify-center text-[#1D63ED] shrink-0">
+                      <div className="w-11 h-11 rounded-xl bg-[#EFF6FF] border border-[#DBEAFE] flex items-center justify-center text-[#3B82F6] shrink-0">
                         <Icon className="w-5 h-5" aria-hidden="true" />
                       </div>
-                      <span className="text-[11px] font-semibold uppercase tracking-wider text-[#1D63ED]">
+                      <span className="text-[11px] font-semibold uppercase tracking-wider text-[#1D6FD6]">
                         {point.tag}
                       </span>
                     </div>
 
-                    <h3 className="font-['Plus_Jakarta_Sans'] text-lg font-bold text-[#0A2540] mb-2.5 leading-snug">
+                    <h3 className="font-['Plus_Jakarta_Sans'] text-lg font-bold text-[#0B2545] mb-2.5 leading-snug">
                       {point.title}
                     </h3>
-                    <p className="text-sm text-[#0A2540]/75 leading-relaxed">
+                    <p className="text-sm text-[#475569] leading-relaxed">
                       {point.description}
                     </p>
                   </div>
@@ -552,15 +552,15 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* 6. FEATURED REVIEW STRIP — Soft Ice Blue (#F4F8FF) */}
-      <section className="bg-[#F4F8FF] py-16 lg:py-20 border-b border-[#D6E4FF]">
+      {/* 6. FEATURED REVIEW STRIP — Off-White (#F8FAFC) */}
+      <section className="bg-[#F8FAFC] py-16 lg:py-20 border-b border-[#E2E8F0]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div>
-              <div className="text-xs font-semibold uppercase tracking-wider text-[#1D63ED] mb-2">
+              <div className="text-xs font-semibold uppercase tracking-wider text-[#1D6FD6] mb-2">
                 Featured Clinician Reviews
               </div>
-              <h2 className="font-['Plus_Jakarta_Sans'] text-2xl sm:text-3xl font-bold tracking-tight text-[#0A2540]">
+              <h2 className="font-['Plus_Jakarta_Sans'] text-2xl sm:text-3xl font-bold tracking-tight text-[#0B2545]">
                 Trusted by Surgeons, Specialists &amp; Hospital Directors
               </h2>
             </div>
@@ -570,7 +570,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 e.preventDefault();
                 onNavigate('reviews');
               }}
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#1D63ED] hover:text-[#154BB8] cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#1D6FD6] hover:text-[#1557B0] cursor-pointer whitespace-nowrap"
             >
               Read All Clinician Reviews
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -581,25 +581,25 @@ export function HomePage({ onNavigate }: HomePageProps) {
             {featuredTestimonials.map((item) => (
               <article
                 key={item.id}
-                className="bg-white border border-[#D6E4FF] rounded-2xl p-6 flex flex-col justify-between transition-all duration-150 hover:-translate-y-0.5 hover:border-[#1D63ED]/60 hover:shadow-xs"
+                className="bg-white border border-[#E2E8F0] rounded-2xl p-6 flex flex-col justify-between transition-all duration-150 hover:-translate-y-0.5 hover:border-[#1557B0]/60 hover:shadow-xs"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2 text-xs font-semibold text-[#1D63ED] tabular-nums mb-3">
+                  <div className="flex items-center justify-between gap-2 text-xs font-semibold text-[#1D6FD6] tabular-nums mb-3">
                     <span>{item.outcomeMetric}</span>
-                    <span className="text-[#0A2540]/70 font-medium">
+                    <span className="text-[#475569] font-medium">
                       {item.countryFlag} {item.country}
                     </span>
                   </div>
-                  <p className="text-sm text-[#0A2540]/85 leading-relaxed mb-6">
+                  <p className="text-sm text-[#0F172A] leading-relaxed mb-6">
                     &ldquo;{item.quote}&rdquo;
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-[#D6E4FF]">
-                  <div className="font-['Plus_Jakarta_Sans'] text-sm font-bold text-[#0A2540]">
+                <div className="pt-4 border-t border-[#E2E8F0]">
+                  <div className="font-['Plus_Jakarta_Sans'] text-sm font-bold text-[#0B2545]">
                     {item.doctorName}
                   </div>
-                  <div className="text-xs text-[#0A2540]/70 mt-0.5">
+                  <div className="text-xs text-[#475569] mt-0.5">
                     {item.specialty}
                   </div>
                 </div>
@@ -612,15 +612,15 @@ export function HomePage({ onNavigate }: HomePageProps) {
       {/* 7. BOTTOM CALLOUT BANNER — Pure White (#FFFFFF) */}
       <section className="bg-white py-14 lg:py-16">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-[#0A2540] rounded-2xl p-8 sm:p-10 lg:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div className="bg-[#0B2545] rounded-2xl p-8 sm:p-10 lg:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
             <div className="max-w-2xl">
-              <div className="text-xs font-semibold uppercase tracking-wider text-[#D6E4FF] mb-2">
+              <div className="text-xs font-semibold uppercase tracking-wider text-[#DBEAFE] mb-2">
                 Global Healthcare Agency Consultation
               </div>
               <h2 className="font-['Plus_Jakarta_Sans'] text-2xl sm:text-3xl font-bold text-white balance-text">
                 Ready to Upgrade Your Medical Website, Custom Software, Content or Personal Brand?
               </h2>
-              <p className="text-sm sm:text-base text-slate-300 mt-3 leading-relaxed">
+              <p className="text-sm sm:text-base text-slate-200 mt-3 leading-relaxed">
                 Speak with our engineering and clinical media leads across India, USA, UK, UAE,
                 Canada, Australia, and New Zealand.
               </p>
@@ -632,7 +632,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   e.preventDefault();
                   onNavigate('contact');
                 }}
-                className="inline-flex items-center justify-center gap-2 px-7 py-4 text-sm font-semibold text-white bg-[#1D63ED] hover:bg-[#154BB8] rounded-lg transition-colors duration-150 cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2 px-7 py-4 text-sm font-semibold text-white bg-[#1D6FD6] hover:bg-[#1557B0] rounded-lg transition-colors duration-150 cursor-pointer whitespace-nowrap"
               >
                 Book a Call
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />

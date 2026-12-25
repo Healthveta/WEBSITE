@@ -93,7 +93,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen flex flex-col bg-white text-[#0A2540]">
+      <div className="min-h-screen flex flex-col bg-white text-[#0F172A]">
         <Navbar activePage={activePage} onNavigate={handleNavigate} />
 
         <main className="flex-1">
