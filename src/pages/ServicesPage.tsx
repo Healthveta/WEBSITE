@@ -7,8 +7,14 @@ import {
   Code2,
   FileText,
   Globe,
+  Megaphone,
+  MessageSquare,
   Pause,
+  PhoneCall,
+  PhoneForwarded,
   Play,
+  Search,
+  ShieldAlert,
   ShieldCheck,
   Stethoscope,
   UserCheck,
@@ -41,9 +47,9 @@ function WebsiteShowcasePreview() {
   const [activeDept, setActiveDept] = useState('Orthopedics & Spine');
 
   const departments = [
-    { name: 'Orthopedics & Spine', docs: '6 Senior Consultants', load: '0.8s Load' },
-    { name: 'Cardiology & Heart', docs: '4 Interventional MDs', load: '0.9s Load' },
-    { name: 'Diagnostics & Lab', docs: 'NABL Accredited', load: '0.7s Load' },
+    { name: 'Orthopedics & Spine', subtitle: 'Joint & Spine Care' },
+    { name: 'Cardiology & Heart', subtitle: 'Heart & Vascular Care' },
+    { name: 'Diagnostics & Lab', subtitle: 'Pathology & Imaging' },
   ];
 
   const current = departments.find((d) => d.name === activeDept) ?? departments[0];
@@ -61,7 +67,7 @@ function WebsiteShowcasePreview() {
           www.apexmedicalcenter.org
         </div>
         <span className="text-[11px] font-semibold text-[#1D6FD6] whitespace-nowrap">
-          99 Lighthouse Score
+          Medical Web Preview
         </span>
       </div>
 
@@ -85,7 +91,7 @@ function WebsiteShowcasePreview() {
             Clean Clinical Navigation
           </div>
           <h3 className="font-['Plus_Jakarta_Sans'] text-base font-bold text-[#0B2545] mt-1">
-            Evidence-Based Care Across 12 Specialties
+            Evidence-Based Multi-Specialty Care
           </h3>
           <p className="text-xs text-[#475569] mt-1">
             Instant mobile access to specialist credentials, condition guides &amp; direct locations.
@@ -116,7 +122,7 @@ function WebsiteShowcasePreview() {
                       active ? 'text-[#DBEAFE]' : 'text-[#475569]'
                     }`}
                   >
-                    {dept.docs}
+                    {dept.subtitle}
                   </div>
                 </button>
               );
@@ -126,7 +132,7 @@ function WebsiteShowcasePreview() {
 
         <div className="pt-2 border-t border-[#E2E8F0] flex items-center justify-between text-xs">
           <span className="text-[#475569] font-medium">Active View: {current.name}</span>
-          <span className="font-semibold text-[#1D6FD6] tabular-nums">{current.load}</span>
+          <span className="font-semibold text-[#1D6FD6]">Responsive Layout</span>
         </div>
       </div>
     </div>
@@ -257,24 +263,18 @@ function ReelPlayerPreview() {
   const topics = [
     {
       title: 'ACL Tear: Surgery vs. Rehab Protocol',
-      doctor: 'Dr. A. Narayanan · Orthopedic Surgeon',
+      specialty: 'Orthopedic Surgery',
       caption: '"Wait 48 hours before MRI? Here is what your knee stability test actually shows."',
-      views: '312K Views',
-      retention: '74% Avg. Completion',
     },
     {
       title: 'CGM & Insulin Resistance Explained',
-      doctor: 'Dr. M. Sterling · Diabetologist',
+      specialty: 'Diabetology & Metabolic Care',
       caption: '"Three lab markers to review before changing your metabolic protocol."',
-      views: '485K Views',
-      retention: '79% Avg. Completion',
     },
     {
       title: 'Calcium Score vs. Routine ECG',
-      doctor: 'Dr. H. Gallagher · Preventive Cardiologist',
+      specialty: 'Preventive Cardiology',
       caption: '"Why a normal resting ECG can still miss early coronary plaque."',
-      views: '264K Views',
-      retention: '71% Avg. Completion',
     },
   ];
 
@@ -287,17 +287,17 @@ function ReelPlayerPreview() {
         <div className="w-[220px] shrink-0 bg-[#0B2545] rounded-2xl border border-[#E2E8F0] overflow-hidden text-white relative">
           <div className="px-3.5 pt-3 pb-2 flex items-center justify-between text-[10px] text-slate-200 border-b border-white/10">
             <span className="font-semibold">Clinical Reel · 9:16</span>
-            <span className="tabular-nums">00:48</span>
+            <span>Educational Format</span>
           </div>
 
           <div className="p-4 h-[270px] flex flex-col justify-between bg-gradient-to-b from-[#0B2545] via-[#163A6B] to-[#0B2545]">
-            {/* Top Doctor Strip */}
+            {/* Top Specialty Strip */}
             <div className="flex items-center gap-2">
               <div className="w-7 h-7 rounded-full bg-[#1D6FD6] flex items-center justify-center text-[11px] font-bold shrink-0">
                 MD
               </div>
               <div className="min-w-0">
-                <div className="text-[11px] font-semibold truncate">{current.doctor}</div>
+                <div className="text-[11px] font-semibold truncate">{current.specialty}</div>
                 <div className="text-[10px] text-[#DBEAFE]">Evidence-Based Series</div>
               </div>
             </div>
@@ -335,7 +335,7 @@ function ReelPlayerPreview() {
           </div>
         </div>
 
-        {/* Right Controls & Retention Telemetry */}
+        {/* Right Format Selector Controls */}
         <div className="flex-1 w-full space-y-4">
           <div>
             <div className="text-[11px] font-semibold uppercase tracking-wider text-[#1D6FD6]">
@@ -346,37 +346,22 @@ function ReelPlayerPreview() {
             </h3>
           </div>
 
-          <div className="space-y-2">
+          <div className="space-y-2.5">
             {topics.map((item, idx) => (
               <button
                 key={item.title}
                 type="button"
                 onClick={() => setTopicIdx(idx)}
-                className={`w-full text-left p-3 rounded-xl border text-xs transition-colors cursor-pointer ${
+                className={`w-full text-left p-3.5 rounded-xl border text-xs transition-colors cursor-pointer ${
                   topicIdx === idx
                     ? 'bg-[#EFF6FF] border-[#1D6FD6] text-[#0F172A]'
                     : 'bg-white border-[#E2E8F0] text-[#475569] hover:bg-[#F8FAFC]'
                 }`}
               >
                 <div className="font-semibold text-[#0B2545]">{item.title}</div>
-                <div className="text-[11px] text-[#475569] mt-0.5">{item.doctor}</div>
+                <div className="text-[11px] text-[#475569] mt-0.5">{item.specialty}</div>
               </button>
             ))}
-          </div>
-
-          <div className="grid grid-cols-2 gap-3 pt-2">
-            <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-3">
-              <div className="text-[11px] text-[#475569]">Educational Reach</div>
-              <div className="font-['Plus_Jakarta_Sans'] text-sm font-bold text-[#0B2545] tabular-nums mt-0.5">
-                {current.views}
-              </div>
-            </div>
-            <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-3">
-              <div className="text-[11px] text-[#475569]">Patient Watch Rate</div>
-              <div className="font-['Plus_Jakarta_Sans'] text-sm font-bold text-[#1D6FD6] tabular-nums mt-0.5">
-                {current.retention}
-              </div>
-            </div>
           </div>
         </div>
       </div>
@@ -385,7 +370,7 @@ function ReelPlayerPreview() {
 }
 
 function DoctorAuthorityProfilePreview() {
-  const [tab, setTab] = useState<'credentials' | 'publications' | 'media'>('credentials');
+  const [tab, setTab] = useState<'publications' | 'media'>('publications');
 
   return (
     <div className="bg-white border border-[#E2E8F0] rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
@@ -398,12 +383,12 @@ function DoctorAuthorityProfilePreview() {
           <div>
             <div className="flex items-center gap-2">
               <h3 className="font-['Plus_Jakarta_Sans'] text-base font-bold text-[#0B2545]">
-                Dr. Tariq Al-Mansoor, FRCS
+                Physician Authority Hub
               </h3>
               <ShieldCheck className="w-4 h-4 text-[#3B82F6] shrink-0" aria-label="Verified Physician" />
             </div>
             <div className="text-xs text-[#475569] mt-0.5">
-              Medical Director · Robotic &amp; Bariatric Surgery · Dubai, UAE
+              Specialty Positioning · Credentials &amp; Executive Profile
             </div>
           </div>
         </div>
@@ -417,7 +402,6 @@ function DoctorAuthorityProfilePreview() {
       <div className="flex items-center gap-1.5 p-1 bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg">
         {(
           [
-            { id: 'credentials', label: 'Credentials' },
             { id: 'publications', label: 'Publications' },
             { id: 'media', label: 'Media & Speaking' },
           ] as const
@@ -436,36 +420,11 @@ function DoctorAuthorityProfilePreview() {
       </div>
 
       {/* Tab Body */}
-      {tab === 'credentials' && (
-        <div className="space-y-3">
-          <div className="grid grid-cols-3 gap-3">
-            <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-3">
-              <div className="text-[11px] text-[#475569]">Surgical Cases</div>
-              <div className="font-['Plus_Jakarta_Sans'] text-base font-bold text-[#0B2545] tabular-nums mt-0.5">
-                3,400+
-              </div>
-            </div>
-            <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-3">
-              <div className="text-[11px] text-[#475569]">Peer Citations</div>
-              <div className="font-['Plus_Jakarta_Sans'] text-base font-bold text-[#0B2545] tabular-nums mt-0.5">
-                28 Papers
-              </div>
-            </div>
-            <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-3">
-              <div className="text-[11px] text-[#475569]">Referral Growth</div>
-              <div className="font-['Plus_Jakarta_Sans'] text-base font-bold text-[#1D6FD6] tabular-nums mt-0.5">
-                2.8x YoY
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-
       {tab === 'publications' && (
         <div className="space-y-2.5">
           {[
-            'Long-Term Glycemic Remission Following Laparoscopic Sleeve Gastrectomy (2025)',
-            'Enhanced Recovery After Metabolic Surgery: 5-Year GCC Cohort Analysis (2024)',
+            'Long-Term Glycemic Remission Following Laparoscopic Sleeve Gastrectomy',
+            'Enhanced Recovery After Metabolic Surgery: Clinical Cohort Analysis',
           ].map((paper) => (
             <div
               key={paper}
@@ -481,8 +440,8 @@ function DoctorAuthorityProfilePreview() {
       {tab === 'media' && (
         <div className="space-y-2.5">
           {[
-            { outlet: 'Arab Health Surgical Symposium', detail: 'Keynote Speaker · Metabolic Safety Standards' },
-            { outlet: 'Regional Medical Podcast Series', detail: 'Featured Guest · Ethical Patient Education' },
+            { outlet: 'Surgical & Clinical Symposia', detail: 'Keynote Speaker · Metabolic Safety Standards' },
+            { outlet: 'Medical Podcast & Panel Series', detail: 'Featured Guest · Ethical Patient Education' },
           ].map((media) => (
             <div
               key={media.outlet}
@@ -509,6 +468,238 @@ function DoctorAuthorityProfilePreview() {
   );
 }
 
+function PatientAcquisitionAdsPreview() {
+  const [channel, setChannel] = useState<'meta' | 'google' | 'reviews'>('meta');
+
+  return (
+    <div className="bg-white border border-[#E2E8F0] rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#E2E8F0]">
+        <div>
+          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#1D6FD6]">
+            Enquiry &amp; Review Workflow
+          </div>
+          <h3 className="font-['Plus_Jakarta_Sans'] text-base font-bold text-[#0B2545] mt-0.5">
+            Meta Ads, Google Ads &amp; Google Review Automation
+          </h3>
+        </div>
+        <span className="text-[11px] font-semibold text-[#1D6FD6] whitespace-nowrap tabular-nums">
+          First Campaigns: 1–2 Weeks
+        </span>
+      </div>
+
+      {/* Interactive Channel Tabs */}
+      <div className="flex items-center gap-1.5 p-1 bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg">
+        {(
+          [
+            { id: 'meta', label: 'Meta Ads' },
+            { id: 'google', label: 'Google Ads' },
+            { id: 'reviews', label: 'Review Automation' },
+          ] as const
+        ).map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            onClick={() => setChannel(item.id)}
+            className={`flex-1 py-1.5 px-2.5 text-xs font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+              channel === item.id ? 'bg-[#1D6FD6] text-white' : 'text-[#475569] hover:text-[#0B2545]'
+            }`}
+          >
+            {item.label}
+          </button>
+        ))}
+      </div>
+
+      {/* Channel Body */}
+      {channel === 'meta' && (
+        <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-4 space-y-3">
+          <div className="flex items-center justify-between text-[11px]">
+            <span className="font-semibold text-[#0B2545]">Instagram &amp; Facebook Enquiry Ad</span>
+            <span className="text-[#1D6FD6] font-semibold">Sponsored</span>
+          </div>
+          <div className="bg-white border border-[#E2E8F0] rounded-lg p-3.5 space-y-2">
+            <div className="text-xs font-bold text-[#0B2545]">
+              Specialist Consultation &amp; Treatment Clarity
+            </div>
+            <p className="text-xs text-[#475569] leading-relaxed">
+              Targeted specialty campaigns directing local patients straight to your consultation
+              booking form or clinic WhatsApp desk.
+            </p>
+            <div className="pt-2 flex items-center justify-between border-t border-[#E2E8F0]">
+              <span className="text-[11px] text-[#475569]">Direct Enquiry Routing</span>
+              <span className="px-2.5 py-1 rounded-md bg-[#1D6FD6] text-white text-[11px] font-semibold">
+                Book Consultation
+              </span>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {channel === 'google' && (
+        <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-4 space-y-3">
+          <div className="flex items-center gap-2 bg-white border border-[#E2E8F0] rounded-lg px-3 py-2 text-xs text-[#475569]">
+            <Search className="w-3.5 h-3.5 text-[#3B82F6] shrink-0" aria-hidden="true" />
+            <span>Specialist clinic consultation near me</span>
+          </div>
+          <div className="bg-white border border-[#E2E8F0] rounded-lg p-3.5 space-y-1.5">
+            <div className="text-[10px] font-semibold uppercase tracking-wider text-[#1D6FD6]">
+              Google Search Ad · Local Intent
+            </div>
+            <div className="font-['Plus_Jakarta_Sans'] text-xs font-bold text-[#0B2545]">
+              Dedicated Specialist Care · Direct Clinic Appointment
+            </div>
+            <p className="text-xs text-[#475569] leading-relaxed">
+              Structured search campaigns matching high-intent treatment and specialty queries with
+              dedicated practice landing pages.
+            </p>
+          </div>
+        </div>
+      )}
+
+      {channel === 'reviews' && (
+        <div className="space-y-2.5">
+          {[
+            {
+              icon: CheckCircle2,
+              step: '1. Consultation Completed',
+              detail: 'Patient visit concludes at clinic or via teleconsultation.',
+            },
+            {
+              icon: MessageSquare,
+              step: '2. Automated Review Invite Sent',
+              detail: 'Timed WhatsApp or SMS prompt delivers your direct Google review link.',
+            },
+            {
+              icon: ShieldCheck,
+              step: '3. Google Business Profile Updated',
+              detail: 'Verified patient feedback builds consistent local search trust.',
+            },
+          ].map((flow) => {
+            const FlowIcon = flow.icon;
+            return (
+              <div
+                key={flow.step}
+                className="flex items-start gap-3 p-3 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs"
+              >
+                <FlowIcon className="w-4 h-4 text-[#3B82F6] shrink-0 mt-0.5" aria-hidden="true" />
+                <div>
+                  <div className="font-semibold text-[#0B2545]">{flow.step}</div>
+                  <div className="text-[#475569] mt-0.5">{flow.detail}</div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
+
+      <div className="pt-3 border-t border-[#E2E8F0] flex items-center justify-between text-xs">
+        <span className="inline-flex items-center gap-1.5 text-[#475569]">
+          <Megaphone className="w-3.5 h-3.5 text-[#3B82F6]" aria-hidden="true" />
+          Meta + Google + Review Automation
+        </span>
+        <span className="font-semibold text-[#1D6FD6]">Clinic-Owned Ad Accounts</span>
+      </div>
+    </div>
+  );
+}
+
+function VoiceReceptionistPreview() {
+  const [language, setLanguage] = useState<'english' | 'hindi' | 'marathi'>('english');
+
+  const greetingByLang: Record<'english' | 'hindi' | 'marathi', string> = {
+    english:
+      '"Hello, you have reached the clinic desk. You are speaking with an automated AI receptionist, and this call may be recorded for quality purposes. How may I help with appointments or clinic details today?"',
+    hindi:
+      '"नमस्ते, आप क्लिनिक डेस्क से जुड़े हैं। आप एक AI रिसेप्शनिस्ट से बात कर रहे हैं, और गुणवत्ता के लिए यह कॉल रिकॉर्ड की जा सकती है। मैं आज अपॉइंटमेंट या क्लिनिक जानकारी में आपकी क्या मदद कर सकती हूँ?"',
+    marathi:
+      '"नमस्कार, आपण क्लिनिक डेस्कशी जोडले गेले आहात. आपण AI रिसेप्शनिस्टशी बोलत आहात आणि गुणवत्तेसाठी हा कॉल रेकॉर्ड केला जाऊ शकतो. आज अपॉइंटमेंट किंवा क्लिनिक माहितीसाठी मी कशी मदत करू शकते?"',
+  };
+
+  return (
+    <div className="bg-white border border-[#E2E8F0] rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#E2E8F0]">
+        <div>
+          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#1D6FD6]">
+            Call-Flow &amp; Safety Preview
+          </div>
+          <h3 className="font-['Plus_Jakarta_Sans'] text-base font-bold text-[#0B2545] mt-0.5">
+            AI Voice Receptionist · Call Handling Flow
+          </h3>
+        </div>
+        <span className="text-[11px] font-semibold text-[#1D6FD6] whitespace-nowrap">
+          English · Hindi · Marathi
+        </span>
+      </div>
+
+      {/* Language Toggle */}
+      <div className="flex items-center gap-1.5 p-1 bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg">
+        {(
+          [
+            { id: 'english', label: 'English' },
+            { id: 'hindi', label: 'Hindi' },
+            { id: 'marathi', label: 'Marathi' },
+          ] as const
+        ).map((lang) => (
+          <button
+            key={lang.id}
+            type="button"
+            onClick={() => setLanguage(lang.id)}
+            className={`flex-1 py-1.5 px-2.5 text-xs font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+              language === lang.id ? 'bg-[#1D6FD6] text-white' : 'text-[#475569] hover:text-[#0B2545]'
+            }`}
+          >
+            {lang.label}
+          </button>
+        ))}
+      </div>
+
+      {/* 3-Step Call Flow */}
+      <div className="space-y-2.5">
+        <div className="p-3.5 bg-[#EFF6FF] border border-[#DBEAFE] rounded-xl text-xs space-y-1.5">
+          <div className="flex items-center gap-2 font-semibold text-[#0B2545]">
+            <PhoneCall className="w-4 h-4 text-[#1D6FD6] shrink-0" aria-hidden="true" />
+            <span>1. Upfront AI &amp; Recording Disclosure</span>
+          </div>
+          <p className="text-[#0F172A] leading-relaxed">{greetingByLang[language]}</p>
+        </div>
+
+        <div className="p-3.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs space-y-1">
+          <div className="flex items-center gap-2 font-semibold text-[#0B2545]">
+            <MessageSquare className="w-4 h-4 text-[#3B82F6] shrink-0" aria-hidden="true" />
+            <span>2. FAQs, Bookings &amp; WhatsApp / SMS Confirmation</span>
+          </div>
+          <p className="text-[#475569] leading-relaxed">
+            Answers clinic timings, location, services, and doctor availability; books,
+            reschedules, or cancels appointments and sends WhatsApp or SMS confirmation.
+          </p>
+        </div>
+
+        <div className="p-3.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-xs space-y-1">
+          <div className="flex items-center gap-2 font-semibold text-[#0B2545]">
+            <PhoneForwarded className="w-4 h-4 text-[#3B82F6] shrink-0" aria-hidden="true" />
+            <span>3. Live Transfer to Clinic Staff When Needed</span>
+          </div>
+          <p className="text-[#475569] leading-relaxed">
+            Warm-transfers calls requiring front-desk judgment or detailed coordination directly to
+            your clinic team.
+          </p>
+        </div>
+      </div>
+
+      {/* Explicit Safety Guardrail Box */}
+      <div className="bg-[#0B2545] text-white rounded-xl p-3.5 flex items-start gap-2.5 text-xs">
+        <ShieldAlert className="w-4 h-4 text-[#DBEAFE] shrink-0 mt-0.5" aria-hidden="true" />
+        <p className="text-slate-100 leading-relaxed">
+          <span className="font-semibold text-white">Safety Guardrails:</span> Does not give medical
+          advice or diagnosis, immediately directs emergencies to urgent medical help, informs
+          callers they are speaking to an AI, and notifies them if calls are recorded.
+        </p>
+      </div>
+    </div>
+  );
+}
+
 function PillarDeepDiveSection({
   pillar,
   index,
@@ -526,7 +717,11 @@ function PillarDeepDiveSection({
         ? Code2
         : pillar.id === 'content'
           ? Video
-          : UserCheck;
+          : pillar.id === 'branding'
+            ? UserCheck
+            : pillar.id === 'ads'
+              ? Megaphone
+              : PhoneCall;
 
   return (
     <section
@@ -625,6 +820,8 @@ function PillarDeepDiveSection({
               {pillar.id === 'software' && <SoftwarePortalPreview />}
               {pillar.id === 'content' && <ReelPlayerPreview />}
               {pillar.id === 'branding' && <DoctorAuthorityProfilePreview />}
+              {pillar.id === 'ads' && <PatientAcquisitionAdsPreview />}
+              {pillar.id === 'voice' && <VoiceReceptionistPreview />}
             </div>
 
             {/* Best For: Doctors, Clinics & Hospitals */}
@@ -702,29 +899,39 @@ export function ServicesPage({
   > = {
     all: {
       title:
-        'Healthcare Digital Services | Website Development, Custom Software, Content & Personal Branding — HealthVeta',
+        'Global Healthcare Digital Services | Websites, Software, Content, Branding, Ads & AI Voice Receptionists — HealthVeta',
       description:
-        'Explore HealthVeta’s four core healthcare offerings: Website Development, Custom Software, Content Creation, and Personal Branding for doctors, clinics, and hospitals.',
+        'Explore HealthVeta’s six core healthcare services for doctors, clinics, and hospitals worldwide: Website Development, Custom Software, Content Creation, Personal Branding, Patient Acquisition Ads, and AI Voice Receptionists.',
     },
     website: {
-      title: 'Healthcare Website Development for Doctors, Clinics & Hospitals | HealthVeta',
+      title: 'Healthcare Website Development for Doctors, Clinics & Hospitals Worldwide | HealthVeta',
       description:
-        'Modern, fast, mobile-first medical websites designed for independent specialists, multi-specialty clinics, and hospitals across India and global markets.',
+        'Modern, fast, mobile-first medical websites designed for independent specialists, multi-specialty clinics, and hospitals worldwide.',
     },
     software: {
-      title: 'Custom Healthcare Software, Patient Portals & Clinic Web Apps | HealthVeta',
+      title: 'Custom Healthcare Software, Patient Portals & Clinic Web Apps Worldwide | HealthVeta',
       description:
-        'Bespoke healthcare web applications, online appointment booking, digital patient intake tools, and diagnostic report portals built without third-party commissions.',
+        'Bespoke healthcare web applications, online appointment booking, digital patient intake tools, and diagnostic report portals built for clinics and hospitals worldwide without third-party commissions.',
     },
     content: {
-      title: 'Medical Video & Healthcare Content Creation for Doctors | HealthVeta',
+      title: 'Medical Video & Healthcare Content Creation for Doctors Worldwide | HealthVeta',
       description:
         'Doctor-led educational reels, YouTube clinical explainers, and patient-friendly visual assets produced with clinical accuracy in just 2 hours per month.',
     },
     branding: {
-      title: 'Doctor Personal Branding & Medical Authority Positioning | HealthVeta',
+      title: 'Doctor Personal Branding & Medical Authority Positioning Worldwide | HealthVeta',
       description:
-        'Position physicians, surgeons, and hospital directors as trusted specialty leaders online with authority hubs, executive LinkedIn, and speaker media kits.',
+        'Position physicians, surgeons, and hospital directors worldwide as trusted specialty leaders online with authority hubs, executive LinkedIn, and speaker media kits.',
+    },
+    ads: {
+      title: 'Patient Acquisition Ads | Meta Ads, Google Ads & Google Review Automation — HealthVeta',
+      description:
+        'Meta Ads and Google Ads campaigns built to generate patient enquiries for doctors, clinics, and hospitals worldwide, paired with automated Google review workflows in 1–2 weeks.',
+    },
+    voice: {
+      title: 'AI Voice Receptionist for Clinics & Hospitals Worldwide (English, Hindi, Marathi) | HealthVeta',
+      description:
+        'AI Voice Receptionist for clinics and hospitals answering calls in English, Hindi, and Marathi—booking appointments, sending WhatsApp/SMS confirmations, transferring to staff, and following strict clinical safety disclosures.',
     },
   };
 
@@ -737,7 +944,7 @@ export function ServicesPage({
         description={activeSeo.description}
         path="/#services"
       />
-      {/* Services Header & Interactive 4-Offering Tabs */}
+      {/* Services Header & Interactive 6-Offering Tabs */}
       <section className="bg-[#F8FAFC] pt-12 pb-10 lg:pt-16 lg:pb-12 border-b border-[#E2E8F0]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
@@ -745,12 +952,13 @@ export function ServicesPage({
               Services &amp; Agency Offerings
             </div>
             <h1 className="font-['Plus_Jakarta_Sans'] text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#0B2545] balance-text">
-              Four Specialized Offerings for Modern Healthcare Practices &amp; Hospitals
+              Six Specialized Offerings for Modern Healthcare Practices &amp; Hospitals
             </h1>
             <p className="text-base sm:text-lg text-[#475569] mt-4 leading-relaxed">
-              We focus strictly on Website Development, Custom Software, Content Creation, and
-              Personal Branding—delivering cohesive clinical engineering and medical media without
-              distractions.
+              We focus strictly on Website Development, Custom Software, Content Creation, Personal
+              Branding, Patient Acquisition Ads, and AI Voice Receptionist—delivering cohesive
+              clinical engineering, medical media, enquiry workflows, and patient call handling
+              without distractions.
             </p>
           </div>
 
@@ -771,7 +979,7 @@ export function ServicesPage({
                   : 'bg-white text-[#0F172A] border-[#E2E8F0] hover:border-[#1557B0]'
               }`}
             >
-              All 4 Offerings
+              All 6 Offerings
             </button>
             {SERVICE_PILLARS.map((pillar) => {
               const active = selectedPillar === pillar.id;
@@ -832,10 +1040,10 @@ export function ServicesPage({
           <div className="bg-[#0B2545] rounded-2xl p-8 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div>
               <h2 className="font-['Plus_Jakarta_Sans'] text-2xl font-bold text-white">
-                Need a Tailored Mix of Websites, Software, Content &amp; Personal Branding?
+                Need a Tailored Mix of Websites, Software, Content, Branding, Ads &amp; AI Voice Receptionist?
               </h2>
               <p className="text-sm text-slate-200 mt-2 max-w-2xl">
-                Start with a single flagship offering or combine all four into one unified agency
+                Start with a single flagship offering or combine all six into one unified agency
                 roadmap.
               </p>
             </div>

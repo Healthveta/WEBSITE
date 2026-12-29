@@ -8,7 +8,6 @@ import { PageId, ServicePillarId } from './data/healthvetaData';
 import { AboutPage } from './pages/AboutPage';
 import { AppliedScopeDraft, ContactPage } from './pages/ContactPage';
 import { HomePage } from './pages/HomePage';
-import { ReviewsPage } from './pages/ReviewsPage';
 import { ServicesPage } from './pages/ServicesPage';
 import { WhyChooseUsPage } from './pages/WhyChooseUsPage';
 
@@ -17,7 +16,6 @@ const VALID_PAGES: PageId[] = [
   'about',
   'services',
   'why-choose-us',
-  'reviews',
   'contact',
 ];
 
@@ -120,7 +118,6 @@ export default function App() {
               {activePage === 'why-choose-us' && (
                 <WhyChooseUsPage onNavigate={handleNavigate} />
               )}
-              {activePage === 'reviews' && <ReviewsPage onNavigate={handleNavigate} />}
               {activePage === 'contact' && (
                 <ContactPage
                   onNavigate={handleNavigate}

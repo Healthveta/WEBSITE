@@ -6,6 +6,7 @@ import {
   Globe2,
   Layers,
   Lock,
+  PhoneCall,
   ShieldCheck,
   XCircle,
 } from 'lucide-react';
@@ -23,13 +24,13 @@ interface WhyChooseUsPageProps {
 }
 
 export function WhyChooseUsPage({ onNavigate }: WhyChooseUsPageProps) {
-  const advantageIcons = [Clock, Layers, Globe2, Lock, ShieldCheck, Award];
+  const advantageIcons = [Clock, Layers, Globe2, Lock, ShieldCheck, PhoneCall];
 
   return (
     <div>
       <SEOHead
-        title="Why Choose HealthVeta | Dedicated Healthcare Web, Software & Branding Agency"
-        description="Compare HealthVeta against generalist agencies: 100% medical focus, custom web and software engineering under one roof, and just 2 hours/month from busy doctors."
+        title="Why Choose HealthVeta | Global Healthcare Digital Agency"
+        description="Compare HealthVeta against generalist agencies: 100% dedicated to doctors, clinics, and hospitals worldwide with custom web, software, content, personal branding, patient acquisition ads, and AI voice receptionists."
         path="/#why-choose-us"
       />
       {/* Header — Off-White (#F8FAFC) */}
@@ -43,9 +44,8 @@ export function WhyChooseUsPage({ onNavigate }: WhyChooseUsPageProps) {
               Built for Clinical Credibility, Minimal Doctor Time &amp; Full Digital Ownership
             </h1>
             <p className="text-base sm:text-lg text-[#475569] mt-4 leading-relaxed">
-              See why physicians, surgeons, diagnostic chains, and hospital directors across India,
-              USA, UK, UAE, Canada, Australia, and New Zealand transition from generalist agencies
-              to HealthVeta.
+              See why physicians, surgeons, diagnostic chains, and hospital directors worldwide
+              transition from generalist agencies to HealthVeta.
             </p>
           </div>
         </div>
@@ -62,8 +62,8 @@ export function WhyChooseUsPage({ onNavigate }: WhyChooseUsPageProps) {
               Generic Marketing Agencies vs. HealthVeta
             </h2>
             <p className="text-sm sm:text-base text-[#475569] mt-2">
-              Six critical criteria that determine whether your online presence actually converts
-              high-trust patient consultations.
+              Seven critical criteria that determine whether your digital presence and reception
+              workflows serve patients reliably.
             </p>
           </div>
 
@@ -79,7 +79,7 @@ export function WhyChooseUsPage({ onNavigate }: WhyChooseUsPageProps) {
               </div>
             </div>
 
-            {/* 6 Criteria Rows */}
+            {/* 7 Criteria Rows */}
             <div className="divide-y divide-[#E2E8F0]">
               {WHY_COMPARISON_MATRIX.map((row) => (
                 <div key={row.criterion} className="grid grid-cols-1 md:grid-cols-12 text-sm">
@@ -116,7 +116,7 @@ export function WhyChooseUsPage({ onNavigate }: WhyChooseUsPageProps) {
                 Strategic Advantages
               </div>
               <h2 className="font-['Plus_Jakarta_Sans'] text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#0B2545] balance-text">
-                Why Leading Clinicians in India &amp; Abroad Partner With Us
+                Why Leading Clinicians Worldwide Partner With Us
               </h2>
             </div>
             <a
@@ -167,7 +167,7 @@ export function WhyChooseUsPage({ onNavigate }: WhyChooseUsPageProps) {
           <div className="bg-[#0B2545] rounded-2xl p-8 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div>
               <h2 className="font-['Plus_Jakarta_Sans'] text-2xl font-bold text-white">
-                Want a Side-by-Side Audit of Your Website, Software, Content or Personal Brand?
+                Want a Side-by-Side Audit of Your Website, Software, Content, Brand, Ads or Call Handling?
               </h2>
               <p className="text-sm text-slate-200 mt-2 max-w-2xl">
                 We review your website performance, portal workflows, and physician authority live

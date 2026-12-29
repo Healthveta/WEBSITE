@@ -3,10 +3,11 @@ export type PageId =
   | 'about'
   | 'services'
   | 'why-choose-us'
-  | 'reviews'
   | 'contact';
 
-export type ServicePillarId = 'website' | 'software' | 'content' | 'branding';
+export type ServicePillarId = 'website' | 'software' | 'content' | 'branding' | 'ads' | 'voice';
+
+export const AGENCY_EMAIL = 'info@healthveta.online';
 
 export interface NavItem {
   id: PageId;
@@ -18,7 +19,6 @@ export const NAV_ITEMS: NavItem[] = [
   { id: 'about', label: 'About Us' },
   { id: 'services', label: 'Services' },
   { id: 'why-choose-us', label: 'Why Choose Us' },
-  { id: 'reviews', label: 'Reviews' },
   { id: 'contact', label: 'Contact Us' },
 ];
 
@@ -26,45 +26,11 @@ export function getPageHref(page: PageId): string {
   return `#${page}`;
 }
 
-export const SUPPORTED_COUNTRIES = [
-  { name: 'India', cities: 'Mumbai, Delhi NCR, Bengaluru, Hyderabad, Chennai', zone: 'IST (UTC+5:30)' },
-  {
-    name: 'United States',
-    cities: 'New York, Boston, Chicago, Houston, Los Angeles, San Francisco, Miami',
-    zone: 'EST / PST (UTC-5 / -8)',
-  },
-  {
-    name: 'United Kingdom',
-    cities: 'London, Manchester, Birmingham, Edinburgh, Leeds, Bristol',
-    zone: 'GMT / BST (UTC+0)',
-  },
-  { name: 'United Arab Emirates', cities: 'Dubai, Abu Dhabi, Sharjah', zone: 'GST (UTC+4)' },
-  {
-    name: 'Canada',
-    cities: 'Toronto, Vancouver, Calgary, Montreal, Ottawa, Edmonton',
-    zone: 'EST / PST (UTC-5 / -8)',
-  },
-  {
-    name: 'Australia',
-    cities: 'Sydney, Melbourne, Brisbane, Perth, Adelaide, Canberra',
-    zone: 'AEST (UTC+10)',
-  },
-  {
-    name: 'New Zealand',
-    cities: 'Auckland, Wellington, Christchurch, Hamilton, Tauranga, Dunedin',
-    zone: 'NZST (UTC+12)',
-  },
-];
-
 export interface HeroFocusPreview {
   id: ServicePillarId;
   number: string;
   title: string;
   headline: string;
-  metricValue: string;
-  metricLabel: string;
-  secondaryValue: string;
-  secondaryLabel: string;
   highlights: string[];
 }
 
@@ -74,10 +40,6 @@ export const HERO_FOCUS_AREAS: HeroFocusPreview[] = [
     number: '01',
     title: 'Website Development',
     headline: 'Modern, Fast & Accessible Medical Websites',
-    metricValue: '< 1.0s',
-    metricLabel: 'Mobile Page Load',
-    secondaryValue: '100%',
-    secondaryLabel: 'Custom Built Architecture',
     highlights: [
       'Specialty & treatment clarity pages for patients',
       'Doctor profiles, credentials & clinic location hubs',
@@ -89,10 +51,6 @@ export const HERO_FOCUS_AREAS: HeroFocusPreview[] = [
     number: '02',
     title: 'Custom Software',
     headline: 'Bespoke Patient Portals & Clinic Web Apps',
-    metricValue: '24/7',
-    metricLabel: 'Self-Service Portal Booking',
-    secondaryValue: '0%',
-    secondaryLabel: 'Aggregator Commissions',
     highlights: [
       'Direct appointment & digital patient intake tools',
       'Secure diagnostic report & follow-up web portals',
@@ -104,10 +62,6 @@ export const HERO_FOCUS_AREAS: HeroFocusPreview[] = [
     number: '03',
     title: 'Content Creation',
     headline: 'Short & Long-Form Medical Video Assets',
-    metricValue: '2 hrs/mo',
-    metricLabel: 'Doctor Recording Time',
-    secondaryValue: '12–24',
-    secondaryLabel: 'Monthly Reels & Explainers',
     highlights: [
       'Doctor-led educational reels & YouTube explainers',
       'Clinically reviewed scripts & medical motion graphics',
@@ -119,86 +73,35 @@ export const HERO_FOCUS_AREAS: HeroFocusPreview[] = [
     number: '04',
     title: 'Personal Branding',
     headline: 'Credible Specialty Authority for Physicians',
-    metricValue: 'Top-Tier',
-    metricLabel: 'Executive Positioning',
-    secondaryValue: '2.6x',
-    secondaryLabel: 'Peer & Direct Referrals',
     highlights: [
       'Physician & hospital director positioning narrative',
       'Verified authority websites & executive LinkedIn presence',
       'Academic publications, media kits & speaker profiles',
     ],
   },
+  {
+    id: 'ads',
+    number: '05',
+    title: 'Patient Acquisition Ads',
+    headline: 'Meta Ads, Google Ads & Google Review Automation',
+    highlights: [
+      'Meta Ads & Google Search Ads built to generate patient enquiries',
+      'Specialty & local intent targeting with clean enquiry routing',
+      'Automated post-visit Google review request workflows',
+    ],
+  },
+  {
+    id: 'voice',
+    number: '06',
+    title: 'AI Voice Receptionist',
+    headline: '24/7 Patient Call Handling in English, Hindi & Marathi',
+    highlights: [
+      'Books, reschedules, cancels appointments & sends WhatsApp/SMS confirmations',
+      'Answers timings, location, services & doctor availability; transfers to staff',
+      'Discloses AI & recording; gives no medical advice; routes emergencies to urgent help',
+    ],
+  },
 ];
-
-export interface MarketProfile {
-  id: 'india' | 'international';
-  title: string;
-  subtitle: string;
-  summary: string;
-  adaptation: string;
-  highlights: { title: string; detail: string }[];
-  metrics: { value: string; label: string }[];
-}
-
-export const MARKET_PROFILES: Record<'india' | 'international', MarketProfile> = {
-  india: {
-    id: 'india',
-    title: 'India Healthcare Practices & Hospitals',
-    subtitle: 'Metro Super-Specialty Centers & Growing Regional Clinics',
-    summary:
-      'Indian doctors, diagnostic centers, and hospitals need fast websites, direct booking tools, and clear bilingual educational videos so patients choose them directly without relying on third-party listing directories.',
-    adaptation:
-      'We build WhatsApp-connected appointment apps, ABDM-conscious workflows, English & regional-language doctor reels, and personal authority hubs tailored to Indian OPD dynamics.',
-    highlights: [
-      {
-        title: 'Fast Clinic Websites & Direct OPD Booking Software',
-        detail: 'Zero-commission appointment portals with instant slot booking and automated WhatsApp confirmations.',
-      },
-      {
-        title: 'Bilingual Doctor-Led Reels & Clinical Explainers',
-        detail: 'Clear, ethical patient education videos in English, Hindi, and regional languages that build immediate trust.',
-      },
-      {
-        title: 'Consultant & Surgeon Personal Branding',
-        detail: 'Positioning senior doctors and hospital founders as recognizable specialists for domestic and medical-travel patients.',
-      },
-    ],
-    metrics: [
-      { value: '58%', label: 'Lower reliance on directory aggregators' },
-      { value: '3.4x', label: 'Direct clinic portal appointment bookings' },
-      { value: '2.1M+', label: 'Monthly educational medical video views' },
-    ],
-  },
-  international: {
-    id: 'international',
-    title: 'USA, UK, UAE, Canada, Australia & New Zealand',
-    subtitle: 'Private Practices, Specialist Groups & Medical Directors',
-    summary:
-      'Clinicians across North America, the UK, the Gulf, and ANZ expect refined digital design, privacy-aware intake software, and dignified medical communication aligned with local clinical standards.',
-    adaptation:
-      'We engineer HIPAA, GDPR, DHA, and AHPRA-conscious websites and patient portals, executive LinkedIn and YouTube authority assets, and multi-timezone agency production.',
-    highlights: [
-      {
-        title: 'Privacy-Conscious Web & Intake Software',
-        detail: 'Encrypted digital pre-visit intake tools, consent-first web architecture, and clean clinic calendar integrations.',
-      },
-      {
-        title: 'Long-Form YouTube & Clinical Visual Content',
-        detail: 'Procedure walk-throughs, condition guides, and patient-education videos crafted with dignified medical visuals.',
-      },
-      {
-        title: 'Executive Physician Authority Positioning',
-        detail: 'Custom physician websites, publication showcases, and LinkedIn thought leadership aligned with peer credibility.',
-      },
-    ],
-    metrics: [
-      { value: '< 1.0s', label: 'Average clinical website load time' },
-      { value: '99.9%', label: 'Uptime across custom patient portals' },
-      { value: '24/7', label: 'Multi-timezone engineering & media sprints' },
-    ],
-  },
-};
 
 export interface ServicePillarDetail {
   id: ServicePillarId;
@@ -212,7 +115,6 @@ export interface ServicePillarDetail {
   bestForClinics: string[];
   bestForHospitals: string[];
   deliverables: string[];
-  outcomeMetric: string;
 }
 
 export const SERVICE_PILLARS: ServicePillarDetail[] = [
@@ -261,7 +163,6 @@ export const SERVICE_PILLARS: ServicePillarDetail[] = [
       'Condition & Procedure Overview Page Templates',
       'Full Source Code Ownership & Cloud Hosting Setup',
     ],
-    outcomeMetric: 'Sub-second load speed & 3.2x higher consultation page completion',
   },
   {
     id: 'software',
@@ -308,7 +209,6 @@ export const SERVICE_PILLARS: ServicePillarDetail[] = [
       'Role-Based Staff Admin Console (Admin / Doctor / Front Desk)',
       'Dedicated Codebase Ownership & Ongoing Engineering Support',
     ],
-    outcomeMetric: '41% fewer appointment no-shows & zero per-booking commissions',
   },
   {
     id: 'content',
@@ -355,7 +255,6 @@ export const SERVICE_PILLARS: ServicePillarDetail[] = [
       'Remote Recording Coaching & Lighting / Audio Blueprint',
       'Consistent Multi-Channel Publishing Calendar',
     ],
-    outcomeMetric: '2 hrs/month doctor input → 15–24 clinical video assets',
   },
   {
     id: 'branding',
@@ -402,147 +301,100 @@ export const SERVICE_PILLARS: ServicePillarDetail[] = [
       'Consistent Profile Architecture Across Medical Directories',
       'Quarterly Authority & Peer-Visibility Review',
     ],
-    outcomeMetric: '2.6x direct peer referrals & authoritative specialty recognition',
-  },
-];
-
-export type ReviewRegionGroup = 'india' | 'usa-canada' | 'uk-uae' | 'anz';
-
-export interface TestimonialItem {
-  id: string;
-  initials: string;
-  doctorName: string;
-  specialty: string;
-  role: string;
-  organization: string;
-  city: string;
-  country: string;
-  countryFlag: string;
-  regionGroup: ReviewRegionGroup;
-  pillar: ServicePillarId;
-  rating: number;
-  beforeState: string;
-  outcomeMetric: string;
-  quote: string;
-}
-
-export const TESTIMONIALS: TestimonialItem[] = [
-  {
-    id: 't1',
-    initials: 'AN',
-    doctorName: 'Dr. Arvind Narayanan, MS, MCh',
-    specialty: 'Orthopedic Surgeon',
-    role: 'Senior Joint Replacement & Spine Surgeon',
-    organization: 'Apex Ortho & Spine Institute',
-    city: 'Bengaluru',
-    country: 'India',
-    countryFlag: '🇮🇳',
-    regionGroup: 'india',
-    pillar: 'website',
-    rating: 5,
-    beforeState: 'Slow template site with fragmented clinic information',
-    outcomeMetric: '+165% Direct Website Consultation Bookings in 5 Months',
-    quote:
-      'HealthVeta built a fast, crystal-clear website structured around each spine and joint condition we treat. Patients arrive informed, and our reliance on third-party listing directories dropped sharply.',
   },
   {
-    id: 't2',
-    initials: 'MS',
-    doctorName: 'Dr. Michael Sterling, MD, FACE',
-    specialty: 'Diabetologist',
-    role: 'Founder & Metabolic Health Specialist',
-    organization: 'Commonwealth Endocrine & Diabetes Care',
-    city: 'Boston',
-    country: 'USA',
-    countryFlag: '🇺🇸',
-    regionGroup: 'usa-canada',
-    pillar: 'content',
-    rating: 5,
-    beforeState: 'Zero consistent educational video presence despite high patient questions',
-    outcomeMetric: '1.9M Organic Video Views & +92 Consults/Quarter',
-    quote:
-      'Their team respects clinical accuracy. I spend two hours a month recording from scripts tailored to real CGM and glycemic control questions, and patients arrive at their first consultation already trusting our protocol.',
+    id: 'ads',
+    number: '05',
+    title: 'Patient Acquisition Ads',
+    shortTitle: 'Patient Acquisition Ads',
+    tagline: 'Meta Ads and Google Ads to generate patient enquiries, plus Google review automation.',
+    summary:
+      'Well-structured search and social campaigns connect patients actively looking for care directly with your clinic or hospital. We set up and manage Meta Ads and Google Ads alongside automated Google review workflows so enquiries and patient feedback stay consistent.',
+    whatWeBuild: [
+      {
+        title: 'Meta Ads for Patient Enquiries',
+        description:
+          'Targeted Facebook and Instagram campaigns highlighting your clinical specialties, consultation pathways, and direct WhatsApp or landing-page enquiry forms.',
+      },
+      {
+        title: 'Google Ads for High-Intent Patient Search',
+        description:
+          'Search campaigns focused on local specialty, procedure, and clinic queries so nearby patients find your practice at the moment they are seeking care.',
+      },
+      {
+        title: 'Google Review Automation Workflows',
+        description:
+          'Automated post-consultation SMS or WhatsApp prompts that make it effortless for satisfied patients to leave verified Google reviews for your clinic profile.',
+      },
+    ],
+    bestForDoctors: [
+      'Consultants launching a new practice or expanding specific clinical procedures',
+      'Specialists looking to turn local Google searches into direct appointment enquiries',
+    ],
+    bestForClinics: [
+      'Single and multi-location clinics generating steady patient enquiries via Meta and Google Ads',
+      'Practices automating post-visit Google review requests without manual front-desk chasing',
+    ],
+    bestForHospitals: [
+      'Specialty departments running targeted regional patient awareness and enquiry campaigns',
+      'Diagnostic centers and hospitals standardizing Google Business Profile review collection',
+    ],
+    deliverables: [
+      'Meta Ads Campaign Setup, Audience Structuring & Ad Creatives',
+      'Google Search Ads Setup with Local & Specialty Keyword Filtering',
+      'Direct Enquiry Routing to Consultation Forms or Clinic WhatsApp Desk',
+      'Automated Post-Visit Google Review Request Workflow',
+      'Healthcare-Appropriate Ad Copy & Landing Alignment',
+      'First Campaigns Launched Within 1–2 Weeks + Ongoing Optimization',
+    ],
   },
   {
-    id: 't3',
-    initials: 'TA',
-    doctorName: 'Dr. Tariq Al-Mansoor, FRCS',
-    specialty: 'Hospital Operations Director',
-    role: 'Medical Director & Chief Bariatric Surgeon',
-    organization: 'Crescent Surgical Center',
-    city: 'Dubai',
-    country: 'UAE',
-    countryFlag: '🇦🇪',
-    regionGroup: 'uk-uae',
-    pillar: 'branding',
-    rating: 5,
-    beforeState: 'Strong hospital credentials but fragmented executive presence online',
-    outcomeMetric: '2.8x International & Executive Patient Inquiries',
-    quote:
-      'HealthVeta built our executive authority hub, structured my surgical publications, and managed cross-border LinkedIn positioning. Both regional physician referrals and international consultations scaled measurably.',
+    id: 'voice',
+    number: '06',
+    title: 'AI Voice Receptionist',
+    shortTitle: 'AI Voice Receptionist',
+    tagline:
+      'Answers patient calls, manages bookings, sends WhatsApp/SMS confirmations, and transfers to clinic staff in English, Hindi, and Marathi.',
+    summary:
+      'Missed phone calls during busy clinic hours mean missed patient care. Our AI Voice Receptionist answers incoming calls in English, Hindi, and Marathi, manages appointment booking, rescheduling, and cancellations, answers common questions (timings, location, services, doctor availability), sends WhatsApp or SMS confirmations, and transfers calls to clinic staff whenever needed—while strictly disclosing AI & recording status, giving no medical advice or diagnosis, and directing emergencies to immediate medical help.',
+    whatWeBuild: [
+      {
+        title: 'Patient Call Answering & Clinic FAQs (English, Hindi & Marathi)',
+        description:
+          'Answers incoming clinic and hospital calls in English, Hindi, and Marathi, handling common questions on clinic timings, location, services offered, and doctor availability.',
+      },
+      {
+        title: 'Appointment Booking, Rescheduling, Cancellations & Staff Transfers',
+        description:
+          'Books, reschedules, and cancels patient appointments, triggers automated WhatsApp or SMS confirmations, and transfers complex or urgent calls directly to your clinic staff.',
+      },
+      {
+        title: 'Mandatory Clinical Safety, Disclosure & Emergency Guardrails',
+        description:
+          'Clearly tells every caller they are speaking to an AI, informs them if calls are recorded, never gives medical advice or diagnosis, and immediately directs emergencies to urgent medical help.',
+      },
+    ],
+    bestForDoctors: [
+      'Consultants ensuring patient calls are answered during consultations or procedures',
+      'Practices serving callers across English, Hindi, and Marathi cleanly',
+    ],
+    bestForClinics: [
+      'Busy clinics automating appointment bookings, reschedules, cancellations, and routine FAQ calls',
+      'Front desks sending instant WhatsApp or SMS confirmations with live staff transfer backup',
+    ],
+    bestForHospitals: [
+      'Multi-department hospitals handling high-volume outpatient and availability enquiries',
+      'Facilities requiring transparent AI & recording disclosures and strict no-diagnosis emergency routing',
+    ],
+    deliverables: [
+      'Multilingual Voice Workflows in English, Hindi & Marathi',
+      'Appointment Booking, Rescheduling & Cancellation Automation',
+      'Clinic Timings, Location, Services & Doctor Availability FAQ Engine',
+      'Automated WhatsApp & SMS Patient Confirmation Messages',
+      'Live Call Transfer Routing to Clinic Reception & Staff',
+      'Clear AI Disclosure, Recording Notice & No-Advice Emergency Guardrails',
+    ],
   },
-  {
-    id: 't4',
-    initials: 'OB',
-    doctorName: 'Dr. Oliver Bennett, BDS, MSc',
-    specialty: 'Dental Clinic Founder',
-    role: 'Principal Implant & Restorative Dentist',
-    organization: 'Marylebone Dental Architecture',
-    city: 'London',
-    country: 'UK',
-    countryFlag: '🇬🇧',
-    regionGroup: 'uk-uae',
-    pillar: 'website',
-    rating: 5,
-    beforeState: 'Generic clinic website indistinguishable in a competitive London postcode',
-    outcomeMetric: '+138% High-Value Implant Consultations in 6 Months',
-    quote:
-      'Rather than generic smile-makeover templates, HealthVeta designed a modern clinical website centered on restorative precision and transparent treatment pathways. Private case acceptance rose from 44% to 71%.',
-  },
-  {
-    id: 't5',
-    initials: 'RD',
-    doctorName: 'Dr. Rohan Deshmukh, MD',
-    specialty: 'Diagnostic Center Head',
-    role: 'Managing Director & Chief Pathologist',
-    organization: 'Vanguard Diagnostics & Imaging',
-    city: 'Pune',
-    country: 'India',
-    countryFlag: '🇮🇳',
-    regionGroup: 'india',
-    pillar: 'software',
-    rating: 5,
-    beforeState: 'Paper-heavy diagnostic report handoffs across 4 centers',
-    outcomeMetric: '14,000+ Monthly Digital Report Downloads',
-    quote:
-      'HealthVeta engineered our custom home-collection booking software and encrypted patient report portal. Our front-desk call volume for routine status checks fell by half within 90 days.',
-  },
-  {
-    id: 't6',
-    initials: 'HG',
-    doctorName: 'Dr. Hannah Gallagher, FRACP',
-    specialty: 'Cardiologist',
-    role: 'Consultant Preventive Cardiologist',
-    organization: 'Southern Cross Heart Clinic',
-    city: 'Auckland',
-    country: 'New Zealand',
-    countryFlag: '🇳🇿',
-    regionGroup: 'anz',
-    pillar: 'content',
-    rating: 5,
-    beforeState: 'Patients overwhelmed by conflicting heart-health misinformation',
-    outcomeMetric: '48,000+ YouTube Subscribers in 10 Months',
-    quote:
-      'Every video thumbnail, script, and visual diagram felt clinically dignified—never clickbait. Our clinic waitlist now comes predominantly from patients who watched our preventive cardiology series.',
-  },
-];
-
-export const OPERATING_HOURS = [
-  { region: 'India (IST)', city: 'Bengaluru / Mumbai', hours: '09:00 – 20:00 IST', overlap: 'Mon – Sat' },
-  { region: 'UAE (GST)', city: 'Dubai / Abu Dhabi', hours: '07:30 – 18:30 GST', overlap: 'Mon – Sat' },
-  { region: 'UK (GMT)', city: 'London', hours: '08:00 – 17:30 GMT', overlap: 'Mon – Fri' },
-  { region: 'USA & Canada (EST)', city: 'New York / Toronto', hours: '08:30 – 17:00 EST', overlap: 'Mon – Fri' },
-  { region: 'Australia & NZ (AEST)', city: 'Sydney / Auckland', hours: '09:00 – 18:00 AEST', overlap: 'Mon – Fri' },
 ];
 
 export interface ExecutionStep {
@@ -562,25 +414,25 @@ export const EXECUTION_FRAMEWORK: ExecutionStep[] = [
     shortTitle: 'Discovery',
     timeframe: 'Week 1',
     summary:
-      'We evaluate your specialty, clinic workflows, current website clarity, and personal authority positioning across your Indian or international market.',
+      'We evaluate your specialty, clinic workflows, website clarity, call-handling needs, personal authority positioning, and patient enquiry channels for your practice.',
     outputs: [
-      'Practice & hospital digital architecture audit',
-      'Physician & specialty positioning blueprint',
-      'Regional compliance check (HIPAA, GDPR, DHA, AHPRA, or ABDM)',
+      'Practice & hospital digital architecture and call-flow audit',
+      'Physician positioning & clinic FAQ mapping (English, Hindi & Marathi)',
+      'Compliance & safety check (HIPAA, GDPR, regional privacy rules, AI/recording disclosures & no-advice rules)',
     ],
     doctorEffort: '45-minute discovery & positioning interview',
   },
   {
     number: '02',
-    title: 'Planning & Wireframing',
+    title: 'Planning, Wireframing & Campaign Setup',
     shortTitle: 'Planning',
     timeframe: 'Weeks 2 – 3',
     summary:
-      'Our agency architects your website sitemaps, custom patient portal wireframes, brand visual language, and clinically reviewed video script bank.',
+      'Our agency architects your website sitemaps, patient portal wireframes, AI Voice Receptionist scripts, brand visual language, and video script bank—while launching initial acquisition ads in 1–2 weeks and voice workflows in 2–4 weeks when scoped.',
     outputs: [
       'Website & custom software UX wireframes and intake flows',
-      'Doctor personal brand narrative & profile architecture',
-      'Clinically reviewed scripts for short & long-form medical videos',
+      'AI Voice Receptionist call trees, WhatsApp/SMS templates & staff transfer rules',
+      'Clinically reviewed video scripts + first Meta & Google Ads live (Weeks 1–2)',
     ],
     doctorEffort: '30-minute wireframe & script approval review',
   },
@@ -590,11 +442,11 @@ export const EXECUTION_FRAMEWORK: ExecutionStep[] = [
     shortTitle: 'Build & Produce',
     timeframe: 'Weeks 4 – 7',
     summary:
-      'Engineers build your fast medical website and bespoke clinic software while our production team edits your educational reels, explainers, and brand assets.',
+      'Your AI Voice Receptionist goes live in Weeks 2–4 and your first edited content batch delivers in Weeks 3–4, while engineers build your medical website (Weeks 6–8) and bespoke clinic software (8+ weeks) alongside personal branding assets.',
     outputs: [
-      'Responsive medical website & custom portal staging build',
-      'Guided 2-hour monthly doctor video recording session',
-      'Edited medical reels, YouTube explainers & executive LinkedIn assets',
+      'AI Voice Receptionist launch (Weeks 2–4) & first content batch (Weeks 3–4)',
+      'Responsive medical website & personal brand build toward Weeks 6–8 launch',
+      'Custom patient portal & clinic software engineering milestones',
     ],
     doctorEffort: '2 hours/month guided recording from clinic or home',
   },
@@ -604,11 +456,11 @@ export const EXECUTION_FRAMEWORK: ExecutionStep[] = [
     shortTitle: 'Launch',
     timeframe: 'Week 8 & Ongoing',
     summary:
-      'We deploy your website and custom software cleanly, train your clinic desk on portal workflows, and maintain an ongoing content and personal branding cadence.',
+      'We launch your website and personal branding assets within Weeks 6–8, complete phased rollout for 8+ week custom software builds, and maintain ongoing monthly content, ad optimization, and voice reception updates.',
     outputs: [
-      'Zero-downtime production launch & sub-second speed verification',
-      'Clinic team onboarding for booking & intake software',
-      'Ongoing monthly video production & authority publishing',
+      'Website & personal brand launch (Weeks 6–8) with speed verification',
+      'Custom software rollout & clinic desk onboarding (8+ week track)',
+      'Ongoing monthly content batches, ad tuning & voice reception refinements',
     ],
     doctorEffort: '30-minute monthly roadmap & review sync',
   },
@@ -668,9 +520,15 @@ export const WHY_COMPARISON_MATRIX = [
     healthveta: 'Only 2 hours/month with structured scripts and asynchronous approvals',
   },
   {
-    criterion: 'India + International Readiness',
-    generic: 'Single-market workflows unaware of cross-border medical standards',
-    healthveta: 'Fluency across India, USA, UK, UAE, Canada, Australia & New Zealand',
+    criterion: 'Global Healthcare & Clinical Fluency',
+    generic: 'Generic digital playbooks built for non-medical retail businesses',
+    healthveta: 'Built for doctors, clinics, diagnostic centers & hospitals worldwide',
+  },
+  {
+    criterion: 'Patient Call Handling & Voice AI',
+    generic: 'Missed reception calls or generic bots without multilingual support or clinical safety rules',
+    healthveta:
+      'AI Voice Receptionist in English, Hindi & Marathi with booking, WhatsApp/SMS, staff transfer & strict no-advice safety',
   },
 ];
 
@@ -683,15 +541,15 @@ export const STRATEGIC_ADVANTAGES = [
   },
   {
     number: '02',
-    title: 'Unified Website + Software + Content + Branding',
+    title: 'Unified Website + Software + Content + Branding + Ads + AI Voice',
     detail:
-      'Your educational videos point directly to an authoritative personal profile, a modern website, and a frictionless patient portal—built by one cohesive agency.',
+      'Your patient acquisition ads, educational videos, and AI Voice Receptionist point seamlessly to an authoritative personal profile, modern website, and patient portal—built by one cohesive agency.',
   },
   {
     number: '03',
-    title: 'Global Aesthetic Standards',
+    title: 'World-Class Clinical Aesthetic Standards',
     detail:
-      'Whether you operate in Bengaluru, Mumbai, London, Dubai, Boston, Toronto, Sydney, or Auckland, your digital presence reflects top-tier international medical institutions.',
+      'Wherever your clinic, diagnostic center, or hospital operates worldwide, your digital presence reflects the clarity and authority of top-tier medical institutions.',
   },
   {
     number: '04',
@@ -703,12 +561,12 @@ export const STRATEGIC_ADVANTAGES = [
     number: '05',
     title: 'Regulatory & Ethical Communication Fluency',
     detail:
-      'From HIPAA & GDPR consent workflows in North America and Europe to DHA, AHPRA, and NMC guidelines, our teams build with clinical discretion.',
+      'From HIPAA and GDPR privacy standards to regional healthcare communication guidelines worldwide, our teams build with clinical discretion.',
   },
   {
     number: '06',
-    title: 'Overnight Multi-Timezone Sprint Delivery',
+    title: 'Safety-First Multilingual AI Voice Receptionist',
     detail:
-      'Our cross-timezone operations mean clinics in the USA, UK, UAE, and ANZ wake up to completed portal updates, edited video batches, and ready-to-approve deliverables.',
+      'Handles calls in English, Hindi, and Marathi with WhatsApp/SMS confirmations and staff transfers—while clearly disclosing AI and call recording, giving zero medical advice, and routing emergencies to urgent care.',
   },
 ];

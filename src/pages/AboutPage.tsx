@@ -7,7 +7,8 @@ import {
   Code2,
   Compass,
   Globe,
-  Globe2,
+  Megaphone,
+  PhoneCall,
   ShieldCheck,
   Sparkles,
   UserCheck,
@@ -21,7 +22,6 @@ import {
   getPageHref,
   PageId,
   ServicePillarId,
-  SUPPORTED_COUNTRIES,
 } from '../data/healthvetaData';
 
 interface AboutPageProps {
@@ -33,13 +33,13 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
   const [mobileStepDropdownOpen, setMobileStepDropdownOpen] = useState(false);
   const currentStep = EXECUTION_FRAMEWORK[activeStepIdx];
 
-  const valueIcons = [ShieldCheck, Code2, Clock, Globe2];
+  const valueIcons = [ShieldCheck, Code2, Clock, Sparkles];
 
   return (
     <div>
       <SEOHead
-        title="About HealthVeta | Healthcare Digital Agency for Doctors & Hospitals"
-        description="Discover how HealthVeta unites website development, custom healthcare software, medical content creation, and doctor personal branding across India, USA, UK, UAE, Canada, Australia, and New Zealand."
+        title="About HealthVeta | Global Healthcare Digital Agency for Doctors & Hospitals"
+        description="Discover how HealthVeta unites website development, custom healthcare software, medical content creation, doctor personal branding, patient acquisition ads, and AI voice receptionists for doctors, clinics, and hospitals worldwide."
         path="/#about"
       />
       {/* 1. MISSION & STORY SECTION — Off-White (#F8FAFC) */}
@@ -60,9 +60,10 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                 clinical expertise had no clear educational voice.
               </p>
               <p className="text-sm sm:text-base text-[#475569] mt-4 leading-relaxed">
-                Instead of splitting doctors across disconnected vendors, we built one focused
-                healthcare digital agency uniting Website Development, Custom Software, Content
-                Creation, and Personal Branding.
+                Instead of splitting medical practices across disconnected vendors, we built one
+                focused global healthcare digital agency uniting Website Development, Custom
+                Software, Content Creation, Personal Branding, Patient Acquisition Ads, and AI Voice
+                Receptionists.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -74,7 +75,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                   }}
                   className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-[#1D6FD6] hover:bg-[#1557B0] rounded-lg transition-colors cursor-pointer whitespace-nowrap"
                 >
-                  Explore Our 4 Offerings
+                  Explore Our 6 Offerings
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </a>
                 <a
@@ -95,7 +96,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
               <div className="w-full bg-white border border-[#E2E8F0] rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
                 <div>
                   <div className="text-xs font-semibold uppercase tracking-wider text-[#1D6FD6] mb-1">
-                    Our 4-Offering Agency Model
+                    Our 6-Offering Agency Model
                   </div>
                   <h2 className="font-['Plus_Jakarta_Sans'] text-xl font-bold text-[#0B2545]">
                     So Great Doctors Are Never Overlooked Online
@@ -142,6 +143,34 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                       </div>
                     </div>
                   </div>
+                  <div className="p-3.5 rounded-xl bg-[#EFF6FF]/80 border border-[#DBEAFE] flex items-start gap-3">
+                    <Megaphone
+                      className="w-4 h-4 text-[#3B82F6] shrink-0 mt-0.5"
+                      aria-hidden="true"
+                    />
+                    <div>
+                      <div className="text-sm font-bold text-[#0B2545]">
+                        05. Patient Acquisition Ads
+                      </div>
+                      <div className="text-xs text-[#475569]">
+                        Meta Ads, Google Ads &amp; Google review automation
+                      </div>
+                    </div>
+                  </div>
+                  <div className="p-3.5 rounded-xl bg-[#EFF6FF]/80 border border-[#DBEAFE] flex items-start gap-3">
+                    <PhoneCall
+                      className="w-4 h-4 text-[#3B82F6] shrink-0 mt-0.5"
+                      aria-hidden="true"
+                    />
+                    <div>
+                      <div className="text-sm font-bold text-[#0B2545]">
+                        06. AI Voice Receptionist
+                      </div>
+                      <div className="text-xs text-[#475569]">
+                        English, Hindi &amp; Marathi call handling, bookings &amp; safety routing
+                      </div>
+                    </div>
+                  </div>
                 </div>
 
                 <div className="pt-3.5 border-t border-[#E2E8F0] flex items-center justify-between text-xs text-[#475569]">
@@ -157,28 +186,17 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
       {/* 2. CLEAN STATS STRIP — Pure White (#FFFFFF) */}
       <section className="bg-white border-b border-[#E2E8F0]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-10">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
-            <div className="p-5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
-              <div className="font-['Plus_Jakarta_Sans'] text-3xl font-bold text-[#1D6FD6] tabular-nums">
-                7+
-              </div>
-              <div className="font-['Plus_Jakarta_Sans'] text-sm font-bold text-[#0B2545] mt-1">
-                India &amp; Global Markets
-              </div>
-              <div className="text-xs text-[#475569] mt-1">
-                India, USA, UK, UAE, Canada, Australia &amp; NZ
-              </div>
-            </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
 
             <div className="p-5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
               <div className="font-['Plus_Jakarta_Sans'] text-3xl font-bold text-[#1D6FD6] tabular-nums">
-                4
+                6
               </div>
               <div className="font-['Plus_Jakarta_Sans'] text-sm font-bold text-[#0B2545] mt-1">
-                4 Dedicated Offerings
+                6 Dedicated Offerings
               </div>
               <div className="text-xs text-[#475569] mt-1">
-                Websites, Custom Software, Content &amp; Personal Branding
+                Websites, Custom Software, Content, Branding, Ads &amp; AI Voice Receptionist
               </div>
             </div>
 
@@ -429,53 +447,6 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                 </article>
               );
             })}
-          </div>
-        </div>
-      </section>
-
-      {/* 5. REGIONAL COVERAGE TABLE — Off-White (#F8FAFC) */}
-      <section className="bg-[#F8FAFC] py-14 lg:py-18">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
-            <div>
-              <div className="text-xs font-semibold uppercase tracking-wider text-[#1D6FD6] mb-2">
-                Global Coverage
-              </div>
-              <h2 className="font-['Plus_Jakarta_Sans'] text-2xl sm:text-3xl font-bold text-[#0B2545]">
-                Markets &amp; Medical Hubs We Serve
-              </h2>
-            </div>
-            <a
-              href={getPageHref('contact')}
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate('contact');
-              }}
-              className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#1D6FD6] hover:bg-[#1557B0] rounded-lg transition-colors cursor-pointer whitespace-nowrap self-start md:self-auto"
-            >
-              Book a Call
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </a>
-          </div>
-
-          <div className="bg-white border border-[#E2E8F0] rounded-2xl overflow-hidden">
-            <div className="divide-y divide-[#E2E8F0]">
-              {SUPPORTED_COUNTRIES.map((country) => (
-                <div
-                  key={country.name}
-                  className="p-5 sm:px-7 grid grid-cols-1 sm:grid-cols-12 gap-3 items-center"
-                >
-                  <div className="sm:col-span-3 flex items-center gap-2.5 font-['Plus_Jakarta_Sans'] font-bold text-[#0B2545]">
-                    <CheckCircle2 className="w-4 h-4 text-[#3B82F6] shrink-0" aria-hidden="true" />
-                    <span>{country.name}</span>
-                  </div>
-                  <div className="sm:col-span-6 text-sm text-[#475569]">{country.cities}</div>
-                  <div className="sm:col-span-3 sm:text-right text-xs font-semibold text-[#1D6FD6] tabular-nums">
-                    {country.zone}
-                  </div>
-                </div>
-              ))}
-            </div>
           </div>
         </div>
       </section>

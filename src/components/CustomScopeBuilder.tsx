@@ -6,6 +6,8 @@ import {
   Code2,
   Globe,
   Layers,
+  Megaphone,
+  PhoneCall,
   UserCheck,
   Video,
 } from 'lucide-react';
@@ -17,15 +19,20 @@ export interface ScopeModuleItem {
     | 'Website Development'
     | 'Custom Software'
     | 'Content Creation'
-    | 'Personal Branding';
+    | 'Personal Branding'
+    | 'Patient Acquisition Ads'
+    | 'AI Voice Receptionist';
   pillar: ServicePillarId;
   pillarName:
     | 'Website Development'
     | 'Custom Software'
     | 'Content Creation'
-    | 'Personal Branding';
+    | 'Personal Branding'
+    | 'Patient Acquisition Ads'
+    | 'AI Voice Receptionist';
   weeksMin: number;
-  weeksMax: number;
+  weeksMax: number | null;
+  timelineBadge: string;
   summary: string;
   keyDeliverable: string;
 }
@@ -36,8 +43,9 @@ export const SCOPE_MODULES: ScopeModuleItem[] = [
     label: 'Website Development',
     pillar: 'website',
     pillarName: 'Website Development',
-    weeksMin: 1,
-    weeksMax: 2,
+    weeksMin: 6,
+    weeksMax: 8,
+    timelineBadge: 'Timeline: 6–8 Weeks',
     summary: 'Modern, fast, clean websites for doctors, clinics, and hospitals.',
     keyDeliverable: 'Responsive specialty pages, clinician directory & sub-second load speed',
   },
@@ -46,8 +54,9 @@ export const SCOPE_MODULES: ScopeModuleItem[] = [
     label: 'Custom Software',
     pillar: 'software',
     pillarName: 'Custom Software',
-    weeksMin: 2,
-    weeksMax: 4,
+    weeksMin: 8,
+    weeksMax: null,
+    timelineBadge: 'Timeline: 8+ Weeks',
     summary:
       'Bespoke healthcare web apps, patient portals, appointment/intake tools, and internal clinic software.',
     keyDeliverable: 'Direct patient portal, digital intake triage & automated clinic workflows',
@@ -59,6 +68,7 @@ export const SCOPE_MODULES: ScopeModuleItem[] = [
     pillarName: 'Content Creation',
     weeksMin: 3,
     weeksMax: 4,
+    timelineBadge: 'First batch in 3–4 Weeks',
     summary:
       'Short-form and long-form medical videos, educational reels, clinical explainers, and visual assets.',
     keyDeliverable: 'Clinically reviewed scripts, 12–24 monthly reels & YouTube explainers',
@@ -68,11 +78,37 @@ export const SCOPE_MODULES: ScopeModuleItem[] = [
     label: 'Personal Branding',
     pillar: 'branding',
     pillarName: 'Personal Branding',
-    weeksMin: 4,
-    weeksMax: 6,
+    weeksMin: 6,
+    weeksMax: 8,
+    timelineBadge: 'Timeline: 6–8 Weeks',
     summary:
       'Positioning individual doctors, surgeons, and hospital leaders as credible authorities in their specialty.',
     keyDeliverable: 'Physician authority hub, executive LinkedIn & speaker/media kit',
+  },
+  {
+    id: 'ads',
+    label: 'Patient Acquisition Ads',
+    pillar: 'ads',
+    pillarName: 'Patient Acquisition Ads',
+    weeksMin: 1,
+    weeksMax: 2,
+    timelineBadge: 'First campaigns: 1–2 Weeks',
+    summary:
+      'Meta Ads and Google Ads to generate patient enquiries, plus automated Google review workflows.',
+    keyDeliverable: 'First Meta & Google Ads campaigns in 1–2 weeks + Google review automation',
+  },
+  {
+    id: 'voice',
+    label: 'AI Voice Receptionist',
+    pillar: 'voice',
+    pillarName: 'AI Voice Receptionist',
+    weeksMin: 2,
+    weeksMax: 4,
+    timelineBadge: 'Timeline: 2–4 Weeks',
+    summary:
+      'Answers clinic calls in English, Hindi & Marathi, manages bookings, sends WhatsApp/SMS, and transfers to staff with strict safety rules.',
+    keyDeliverable:
+      'Booking, FAQ, WhatsApp/SMS confirmations, staff transfer & no-advice emergency guardrails',
   },
 ];
 
@@ -91,21 +127,37 @@ export function CustomScopeBuilder({
 }: CustomScopeBuilderProps) {
   const selectedModules = SCOPE_MODULES.filter((m) => selectedIds.includes(m.id));
 
-  const maxWeeksMin =
-    selectedModules.length > 0 ? Math.max(...selectedModules.map((m) => m.weeksMin)) : 0;
-  const maxWeeksMax =
-    selectedModules.length > 0 ? Math.max(...selectedModules.map((m) => m.weeksMax)) : 0;
-  const multiTrackAdjustment = selectedModules.length >= 3 ? 1 : 0;
-  const timelineLabel =
-    selectedModules.length === 0
-      ? 'Select 1+ offerings to preview'
-      : `${maxWeeksMin + multiTrackAdjustment} – ${maxWeeksMax + multiTrackAdjustment} Weeks`;
+  const getCombinedTimelineLabel = (): string => {
+    if (selectedModules.length === 0) return 'Select 1+ offerings to preview';
+    if (selectedModules.some((m) => m.weeksMax === null)) return '8+ Weeks';
+
+    const longestModule = selectedModules.reduce((longest, current) => {
+      const longestMax = longest.weeksMax ?? Number.POSITIVE_INFINITY;
+      const currentMax = current.weeksMax ?? Number.POSITIVE_INFINITY;
+      if (currentMax !== longestMax) {
+        return currentMax > longestMax ? current : longest;
+      }
+      return current.weeksMin > longest.weeksMin ? current : longest;
+    });
+
+    if (longestModule.id === 'content') {
+      return 'First batch in 3–4 Weeks';
+    }
+    if (longestModule.id === 'ads') {
+      return '1–2 Weeks';
+    }
+    return `${longestModule.weeksMin}–${longestModule.weeksMax} Weeks`;
+  };
+
+  const timelineLabel = getCombinedTimelineLabel();
 
   const getPillarIcon = (pillar: ServicePillarId) => {
     if (pillar === 'website') return Globe;
     if (pillar === 'software') return Code2;
     if (pillar === 'content') return Video;
-    return UserCheck;
+    if (pillar === 'branding') return UserCheck;
+    if (pillar === 'ads') return Megaphone;
+    return PhoneCall;
   };
 
   return (
@@ -120,9 +172,9 @@ export function CustomScopeBuilder({
             Select Your Needs
           </h2>
           <p className="text-sm text-[#475569] mt-1.5 max-w-2xl">
-            Toggle any combination of Website Development, Custom Software, Content Creation, and
-            Personal Branding to view a summary and pre-check those exact options in our Contact Us
-            form.
+            Toggle any combination of Website Development, Custom Software, Content Creation,
+            Personal Branding, Patient Acquisition Ads, and AI Voice Receptionist to view a summary
+            and pre-check those exact options in our Contact Us form.
           </p>
         </div>
 
@@ -132,7 +184,7 @@ export function CustomScopeBuilder({
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 pt-6 items-start">
-        {/* Left: 4 Toggleable Offering Cards */}
+        {/* Left: 6 Toggleable Offering Cards */}
         <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           {SCOPE_MODULES.map((mod) => {
             const active = selectedIds.includes(mod.id);
@@ -179,7 +231,7 @@ export function CustomScopeBuilder({
                     active ? 'border-[#DBEAFE]' : 'border-[#E2E8F0]'
                   }`}
                 >
-                  Timeline: {mod.weeksMin}–{mod.weeksMax} Weeks
+                  {mod.timelineBadge}
                 </div>
               </button>
             );
