@@ -129,7 +129,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 </div>
 
                 {/* 6 Interactive Focus Area Selector Buttons */}
-                <div className="grid grid-cols-2 gap-2.5 my-4">
+                <div className="grid grid-cols-2 auto-rows-fr sm:auto-rows-auto gap-2.5 my-4">
                   {HERO_FOCUS_AREAS.map((area, idx) => {
                     const Icon = pillarIcons[area.id];
                     const active = heroFocusIdx === idx;
@@ -139,27 +139,36 @@ export function HomePage({ onNavigate }: HomePageProps) {
                         type="button"
                         onClick={() => setHeroFocusIdx(idx)}
                         aria-pressed={active}
-                        className={`text-left p-3 rounded-xl border transition-all duration-150 cursor-pointer flex items-center gap-2.5 ${
+                        className={`h-full text-left p-2.5 sm:p-3 rounded-xl border transition-all duration-150 cursor-pointer flex flex-col justify-start gap-1.5 sm:flex-row sm:items-center sm:gap-2.5 ${
                           active
                             ? 'bg-[#1D6FD6] text-white border-[#1D6FD6] shadow-xs'
                             : 'bg-white text-[#0F172A] border-[#E2E8F0] hover:border-[#1557B0]/60'
                         }`}
                       >
-                        <Icon
-                          className={`w-4 h-4 shrink-0 ${
-                            active ? 'text-white' : 'text-[#3B82F6]'
-                          }`}
-                          aria-hidden="true"
-                        />
+                        <div className="flex items-center gap-1.5 sm:contents">
+                          <Icon
+                            className={`w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 ${
+                              active ? 'text-white' : 'text-[#3B82F6]'
+                            }`}
+                            aria-hidden="true"
+                          />
+                          <span
+                            className={`sm:hidden text-[10px] font-semibold tabular-nums ${
+                              active ? 'text-[#EFF6FF]' : 'text-[#1D6FD6]'
+                            }`}
+                          >
+                            {area.number}.
+                          </span>
+                        </div>
                         <div className="min-w-0">
                           <div
-                            className={`text-[10px] font-semibold tabular-nums ${
+                            className={`hidden sm:block text-[10px] font-semibold tabular-nums ${
                               active ? 'text-[#EFF6FF]' : 'text-[#1D6FD6]'
                             }`}
                           >
                             {area.number}.
                           </div>
-                          <div className="font-['Plus_Jakarta_Sans'] text-xs font-bold truncate">
+                          <div className="font-['Plus_Jakarta_Sans'] text-[11px] leading-tight sm:text-xs sm:leading-normal font-bold sm:truncate">
                             {area.title}
                           </div>
                         </div>
