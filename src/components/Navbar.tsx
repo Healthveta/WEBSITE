@@ -1,5 +1,5 @@
 import { Menu, X } from 'lucide-react';
-import { MouseEvent, useState } from 'react';
+import { MouseEvent, useEffect, useState } from 'react';
 import { getPageHref, NAV_ITEMS, PageId, ServicePillarId } from '../data/healthvetaData';
 
 interface NavbarProps {
@@ -46,6 +46,26 @@ export function HealthVetaLogo({ inverted = false }: { inverted?: boolean }) {
 
 export function Navbar({ activePage, onNavigate }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMobileOpen(false);
+      }
+    };
+    const handleResize = () => {
+      if (window.innerWidth >= 1024) {
+        setMobileOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('resize', handleResize);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('resize', handleResize);
+    };
+  }, [mobileOpen]);
 
   const handleLinkClick = (e: MouseEvent<HTMLAnchorElement>, page: PageId) => {
     e.preventDefault();

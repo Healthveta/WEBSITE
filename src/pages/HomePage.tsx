@@ -29,7 +29,7 @@ interface HomePageProps {
 export function HomePage({ onNavigate }: HomePageProps) {
   const [heroFocusIdx, setHeroFocusIdx] = useState(0);
 
-  const activeFocus = HERO_FOCUS_AREAS[heroFocusIdx];
+  const activeFocus = HERO_FOCUS_AREAS[heroFocusIdx] ?? HERO_FOCUS_AREAS[0];
 
   const pillarIcons: Record<ServicePillarId, typeof Globe> = {
     website: Globe,

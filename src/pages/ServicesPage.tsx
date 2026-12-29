@@ -935,7 +935,7 @@ export function ServicesPage({
     },
   };
 
-  const activeSeo = seoByPillar[selectedPillar];
+  const activeSeo = seoByPillar[selectedPillar] ?? seoByPillar.all;
 
   return (
     <div>

@@ -7,8 +7,8 @@ import {
   MessageSquare,
   ShieldCheck,
 } from 'lucide-react';
-import { FormEvent, useEffect, useState } from 'react';
-import { AGENCY_EMAIL } from '../data/healthvetaData';
+import { FormEvent, useEffect, useRef, useState } from 'react';
+import { AGENCY_EMAIL, copyTextToClipboard } from '../data/healthvetaData';
 
 export interface AppliedScopeDraft {
   services: string[];
@@ -70,12 +70,14 @@ const COUNTRY_TO_PHONE_CODE: Record<string, string> = {
 
 interface ProjectInquiryFormProps {
   appliedScopeDraft?: AppliedScopeDraft | null;
+  onClearAppliedScopeDraft?: () => void;
   idPrefix?: string;
   surface?: 'offwhite' | 'white';
 }
 
 export function ProjectInquiryForm({
   appliedScopeDraft = null,
+  onClearAppliedScopeDraft,
   idPrefix = 'hv',
   surface = 'offwhite',
 }: ProjectInquiryFormProps) {
@@ -102,9 +104,19 @@ export function ProjectInquiryForm({
     }) | null
   >(null);
   const [copiedField, setCopiedField] = useState<'inquiry' | null>(null);
+  const [phoneCodeManuallyEdited, setPhoneCodeManuallyEdited] = useState(false);
   const [prefilledNotice, setPrefilledNotice] = useState<string | null>(
     appliedScopeDraft ? `Pre-checked from Select Your Needs (${appliedScopeDraft.timeline})` : null,
   );
+  const copyTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     if (!appliedScopeDraft) return;
@@ -134,13 +146,20 @@ export function ProjectInquiryForm({
     }
   };
 
-  const handleCopyInquiry = (value: string) => {
-    navigator.clipboard?.writeText(value).catch(() => {});
+  const handleCopyInquiry = async (value: string) => {
+    const ok = await copyTextToClipboard(value);
+    if (!ok) return;
     setCopiedField('inquiry');
-    window.setTimeout(() => setCopiedField(null), 2200);
+    if (copyTimerRef.current !== null) {
+      window.clearTimeout(copyTimerRef.current);
+    }
+    copyTimerRef.current = window.setTimeout(() => {
+      setCopiedField(null);
+      copyTimerRef.current = null;
+    }, 2200);
   };
 
-  const validate = (): boolean => {
+  const validate = (): Record<string, string> => {
     const nextErrors: Record<string, string> = {};
     if (!form.fullName.trim()) {
       nextErrors.fullName = 'Please enter your name.';
@@ -161,12 +180,34 @@ export function ProjectInquiryForm({
       nextErrors.projectNotes = 'Please share brief project notes (at least 10 characters).';
     }
     setErrors(nextErrors);
-    return Object.keys(nextErrors).length === 0;
+    return nextErrors;
+  };
+
+  const focusFirstErrorField = (nextErrors: Record<string, string>) => {
+    const orderedKeys: Array<{ key: string; elementId: string }> = [
+      { key: 'fullName', elementId: `${idPrefix}-fullname` },
+      { key: 'email', elementId: `${idPrefix}-email` },
+      { key: 'organization', elementId: `${idPrefix}-org` },
+      { key: 'country', elementId: `${idPrefix}-country` },
+      { key: 'services', elementId: `${idPrefix}-services-group` },
+      { key: 'projectNotes', elementId: `${idPrefix}-notes` },
+    ];
+    const first = orderedKeys.find((item) => Boolean(nextErrors[item.key]));
+    if (!first) return;
+    const el = document.getElementById(first.elementId);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      el.focus({ preventScroll: true });
+    }
   };
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    if (!validate()) return;
+    const nextErrors = validate();
+    if (Object.keys(nextErrors).length > 0) {
+      focusFirstErrorField(nextErrors);
+      return;
+    }
 
     const formattedPhone = form.phoneNumber.trim()
       ? `${form.phoneCode && form.phoneCode !== 'Other' ? `${form.phoneCode} ` : ''}${form.phoneNumber.trim()}`
@@ -199,7 +240,10 @@ export function ProjectInquiryForm({
 
     const link = document.createElement('a');
     link.href = mailtoUrl;
+    link.style.display = 'none';
+    document.body.appendChild(link);
     link.click();
+    document.body.removeChild(link);
   };
 
   const handleReset = () => {
@@ -214,8 +258,10 @@ export function ProjectInquiryForm({
       services: [],
       projectNotes: '',
     });
+    setPhoneCodeManuallyEdited(false);
     setErrors({});
     setPrefilledNotice(null);
+    onClearAppliedScopeDraft?.();
   };
 
   const cardSurfaceClasses =
@@ -444,13 +490,14 @@ export function ProjectInquiryForm({
               <select
                 id={`${idPrefix}-country`}
                 value={form.country}
+                aria-invalid={Boolean(errors.country)}
                 onChange={(e) => {
                   const selected = e.target.value;
-                  const mappedCode = COUNTRY_TO_PHONE_CODE[selected];
+                  const mappedCode = COUNTRY_TO_PHONE_CODE[selected] ?? '';
                   setForm((p) => ({
                     ...p,
                     country: selected,
-                    phoneCode: !p.phoneCode && mappedCode ? mappedCode : p.phoneCode,
+                    phoneCode: !phoneCodeManuallyEdited ? mappedCode : p.phoneCode,
                   }));
                   if (errors.country) setErrors((p) => ({ ...p, country: '' }));
                 }}
@@ -482,7 +529,10 @@ export function ProjectInquiryForm({
                 id={`${idPrefix}-phone-code`}
                 aria-label="Country calling code"
                 value={form.phoneCode}
-                onChange={(e) => setForm((p) => ({ ...p, phoneCode: e.target.value }))}
+                onChange={(e) => {
+                  setPhoneCodeManuallyEdited(Boolean(e.target.value));
+                  setForm((p) => ({ ...p, phoneCode: e.target.value }));
+                }}
                 className="w-full sm:w-48 px-3.5 py-2.5 text-sm bg-white border border-[#E2E8F0] rounded-lg text-[#0F172A] focus:outline-none focus:border-[#1D6FD6] focus:ring-2 focus:ring-[#1D6FD6]/15 shrink-0"
               >
                 <option value="">Country code</option>
@@ -504,7 +554,7 @@ export function ProjectInquiryForm({
           </div>
 
           {/* Offerings Needed Checkboxes (All 6 in compact 2 x 3 grid on desktop) */}
-          <div>
+          <div id={`${idPrefix}-services-group`} tabIndex={-1} className="focus:outline-none">
             <span className="block text-xs font-semibold text-[#0B2545] mb-2">
               Offerings Needed (Select all that apply) *
             </span>

@@ -1,5 +1,5 @@
 import { AnimatePresence, motion, MotionConfig } from 'motion/react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ScopeModuleItem } from './components/CustomScopeBuilder';
 import { FloatingQuickAction } from './components/FloatingQuickAction';
 import { Footer } from './components/Footer';
@@ -19,33 +19,40 @@ const VALID_PAGES: PageId[] = [
   'contact',
 ];
 
-function getInitialPage(): PageId {
-  const hash = window.location.hash.replace('#', '') as PageId;
+function getPageFromLocation(): PageId {
+  const hash = window.location.hash.replace(/^#/, '') as PageId;
+  if (!hash) return 'home';
   return VALID_PAGES.includes(hash) ? hash : 'home';
 }
 
 export default function App() {
-  const [activePage, setActivePage] = useState<PageId>(getInitialPage);
+  const [activePage, setActivePage] = useState<PageId>(getPageFromLocation);
   const [selectedPillar, setSelectedPillar] = useState<ServicePillarId | 'all'>('all');
   const [scopeSelectedIds, setScopeSelectedIds] = useState<string[]>([
     'website',
     'content',
   ]);
   const [appliedScopeDraft, setAppliedScopeDraft] = useState<AppliedScopeDraft | null>(null);
+  const isFirstMount = useRef(true);
 
   useEffect(() => {
+    if (isFirstMount.current) {
+      isFirstMount.current = false;
+      return;
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [activePage]);
 
   useEffect(() => {
-    const handleHashChange = () => {
-      const hash = window.location.hash.replace('#', '') as PageId;
-      if (VALID_PAGES.includes(hash)) {
-        setActivePage(hash);
-      }
+    const syncFromLocation = () => {
+      setActivePage(getPageFromLocation());
     };
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
+    window.addEventListener('hashchange', syncFromLocation);
+    window.addEventListener('popstate', syncFromLocation);
+    return () => {
+      window.removeEventListener('hashchange', syncFromLocation);
+      window.removeEventListener('popstate', syncFromLocation);
+    };
   }, []);
 
   const handleNavigate = (page: PageId, pillar?: ServicePillarId) => {
@@ -125,6 +132,7 @@ export default function App() {
                   onToggleScopeId={handleToggleScopeId}
                   appliedScopeDraft={appliedScopeDraft}
                   onApplyScopeInline={handleApplyScopeInline}
+                  onClearAppliedScopeDraft={() => setAppliedScopeDraft(null)}
                 />
               )}
             </motion.div>

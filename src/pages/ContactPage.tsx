@@ -1,5 +1,5 @@
 import { Check, Copy, Mail, MessageSquare } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   CustomScopeBuilder,
   ScopeModuleItem,
@@ -9,7 +9,7 @@ import {
   ProjectInquiryForm,
 } from '../components/ProjectInquiryForm';
 import { SEOHead } from '../components/SEOHead';
-import { AGENCY_EMAIL, PageId } from '../data/healthvetaData';
+import { AGENCY_EMAIL, copyTextToClipboard, PageId } from '../data/healthvetaData';
 
 export type { AppliedScopeDraft };
 
@@ -19,6 +19,7 @@ interface ContactPageProps {
   onToggleScopeId: (id: string) => void;
   appliedScopeDraft: AppliedScopeDraft | null;
   onApplyScopeInline: (modules: ScopeModuleItem[], timelineLabel: string) => void;
+  onClearAppliedScopeDraft: () => void;
 }
 
 export function ContactPage({
@@ -26,8 +27,18 @@ export function ContactPage({
   onToggleScopeId,
   appliedScopeDraft,
   onApplyScopeInline,
+  onClearAppliedScopeDraft,
 }: ContactPageProps) {
   const [copiedField, setCopiedField] = useState<'email' | 'whatsapp' | null>(null);
+  const copyTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
 
   const handleApplyInlineAndScroll = (
     modules: ScopeModuleItem[],
@@ -40,10 +51,17 @@ export function ContactPage({
     }
   };
 
-  const handleCopy = (type: 'email' | 'whatsapp', value: string) => {
-    navigator.clipboard?.writeText(value).catch(() => {});
+  const handleCopy = async (type: 'email' | 'whatsapp', value: string) => {
+    const ok = await copyTextToClipboard(value);
+    if (!ok) return;
     setCopiedField(type);
-    window.setTimeout(() => setCopiedField(null), 2200);
+    if (copyTimerRef.current !== null) {
+      window.clearTimeout(copyTimerRef.current);
+    }
+    copyTimerRef.current = window.setTimeout(() => {
+      setCopiedField(null);
+      copyTimerRef.current = null;
+    }, 2200);
   };
 
   return (
@@ -176,6 +194,7 @@ export function ContactPage({
             <div id="hv-inquiry-form" className="lg:col-span-7 scroll-mt-24">
               <ProjectInquiryForm
                 appliedScopeDraft={appliedScopeDraft}
+                onClearAppliedScopeDraft={onClearAppliedScopeDraft}
                 idPrefix="hv"
                 surface="offwhite"
               />
